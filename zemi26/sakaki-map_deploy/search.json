@@ -1,0 +1,350 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "さかき思い出マップ デプロイマニュアル",
+    "section": "",
+    "text": "はじめに\nこのドキュメントは、iPhone向けアプリ「さかき思い出マップ」のサーバーとアプリを構築・公開するためのデプロイマニュアルである。",
+    "crumbs": [
+      "はじめに"
+    ]
+  },
+  {
+    "objectID": "index.html#本書の構成",
+    "href": "index.html#本書の構成",
+    "title": "さかき思い出マップ デプロイマニュアル",
+    "section": "本書の構成",
+    "text": "本書の構成\n本書は、以下の3つの部分で構成される。\n\nサーバー編：API サーバーをコンテナで動かすための準備と、デプロイの手順\nアプリ編：iOS アプリをビルドし、実機や配布先へインストールする手順\n付録：本編の途中で必要になる補足的なセットアップ手順\n\n\nコードのコピー\nコードのブロックにマウスを重ねると右上に表示される  コピーボタンを押すと、その中身をクリップボードにコピーできる。 打ち間違い防止にもなるので、コマンドや設定ファイルは、手で打ち込まずにコピーして貼り付けるとよい。\n\n\n長いコード\n枠に収まりきらない長いコードのブロックは、ブロックの中をスクロールして続きを表示できる。続きがある側（下・右）の端は、背景の色に溶け込むように薄く表示される。\n縦に長いコードのブロックでは、下端の「▼ すべて表示」ボタンを押すと、スクロールせずに全体を表示できる。全体を表示している間は「▲ 折りたたむ」ボタンが画面の下端に表示され、押すと元の高さに戻る。\n\n\n長いコードの例\n\necho \"この行はとても長いため、ブロックの右端に収まりきらない。ブロックの中を横にスクロールすると、この行の続きを読むことができる。右端が薄く表示されているのは、まだ続きがあることを表している。\"\necho \"3行目\"\necho \"4行目\"\necho \"5行目\"\necho \"6行目\"\necho \"7行目\"\necho \"8行目\"\necho \"9行目\"\necho \"10行目\"\necho \"11行目\"\necho \"12行目\"\necho \"13行目\"\necho \"14行目\"\necho \"15行目\"\necho \"16行目\"\necho \"17行目\"\necho \"18行目\"\necho \"19行目\"\necho \"20行目\"\necho \"21行目\"\necho \"22行目\"\necho \"23行目\"\necho \"24行目\"\necho \"25行目\"\necho \"26行目\"\necho \"27行目\"\necho \"28行目\"\necho \"29行目\"\necho \"30行目\"\n\n\n\nキーの表記\nキーボードのキーは、EnterEnter のように枠で囲んで表す。CtrlCtrl + CC のように「+」でつないだものは、前のキーを押したまま次のキーを押すことを表す。\nWindowsにおいて、 はWindowsキーを表す。\nまたMacのキーは、以下のように記号で表す。\n\ncommand: ⌘⌘\nshift: ⇧⇧\ncontrol: ^^\noption: ⌥⌥\n\n\n\n検索\nサイドバー上部の  検索欄から、本書の全ページをキーワードで検索できる。// キーで検索欄にカーソルが移動する。",
+    "crumbs": [
+      "はじめに"
+    ]
+  },
+  {
+    "objectID": "index.html#システム要件",
+    "href": "index.html#システム要件",
+    "title": "さかき思い出マップ デプロイマニュアル",
+    "section": "システム要件",
+    "text": "システム要件\n本書での解説に用いたシステムの要件は、以下の通りである。\n\nサーバー\n\n\n\n\n\n\n\nホスト側（自分のPC）\nサーバー側\n\n\n\n\n\nWindows 11 25H2 (OS build 26200.7623)\nPowerShell v7.4.13\nWSL v2.6.3.0 (Kernel v6.6.87.2-1)\nDocker \n\n\nLinux Ubuntu 24.04.3 LTS\nbash v5.2.21\napt v2.8.4\nApptainer v1.4.4\n\n\n\n\n\n\nアプリ\n\n\n\n\n\n\n\n開発用の Mac\n実行する端末\n\n\n\n\n\nmacOS Tahoe 26.7.4\nXcode 26.6\nzsh v5.9 (x86_64-apple-darwin25.0)\nHomebrew v7.0.16\n\n\niPhone（iOS 26.0 以降）\n\n\n\n\nまた、提供されるDockerイメージは、GitHub Actionsにより以下の環境でビルドされた1。\n\nUbuntu 26.04（ランナーイメージ 20261122.9.1）\nDocker v29.4.2\nDocker Buildx v0.39.1",
+    "crumbs": [
+      "はじめに"
+    ]
+  },
+  {
+    "objectID": "index.html#footnotes",
+    "href": "index.html#footnotes",
+    "title": "さかき思い出マップ デプロイマニュアル",
+    "section": "",
+    "text": "2026年11月30日時点。↩︎",
+    "crumbs": [
+      "はじめに"
+    ]
+  },
+  {
+    "objectID": "server-docker.html",
+    "href": "server-docker.html",
+    "title": "1  Dockerのセットアップ",
+    "section": "",
+    "text": "1.1 Dockerのインストール",
+    "crumbs": [
+      "サーバー編",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Dockerのセットアップ</span>"
+    ]
+  },
+  {
+    "objectID": "server-docker.html#dockerのインストール",
+    "href": "server-docker.html#dockerのインストール",
+    "title": "1  Dockerのセットアップ",
+    "section": "",
+    "text": "ノート\n\n\n\nDockerのインストールは、ホスト側（自分のPC）のみでよい。\n\n\n\n\n\n\n\n\nヒントDockerとは\n\n\n\n\n\n Dockerは、アプリケーションとその実行に必要な環境（ライブラリや設定ファイルなど）を「コンテナ」という単位でひとまとめにし、隔離された環境で動作させるコンテナ仮想化プラットフォームである。OS全体を仮想化する従来の仮想マシンと比べて軽量かつ高速に動作し、開発環境と本番環境（サーバー）の差異による「自分のPCでは動いたのにサーバーでは動かない」といったトラブルを防ぎ、同じ環境をどこでも簡単に再現・配布できる。\n\n\n\n図 1.1: Dockerのコンテナとローカル実行の違い\n\n\n\n\n\n\n\n\n\n\n Windowsの場合 macOSの場合 Linuxの場合\n\n\n + RR で「ファイル名を指定して実行」を開き、pwshと入力してOKを押すと  PowerShellが開く。\nまずはWSLがインストールされているかを確認するため、以下のコマンドを実行する。\n\n\npsh\n\nwsl -v\n\n「Linux用Windowsサブシステムがインストールされていません」などと表示され、WSLのバージョン情報が出てこない場合は、付録 Aを参照してセットアップする。\nWSL上のLinuxにDockerをインストールしていく。wslコマンドでLinuxのターミナルに入る。\n\n\nbash\n\ncurl -fsSL https://get.docker.com -o get-docker.sh\nsudo sh get-docker.sh\n\n上記のコマンドでインストールできる。sudoは管理者権限で実行するコマンドなので、Ubuntuのパスワードを聞かれたら入力する。パスワードを忘れてしまった場合は、付録 Bを参照する。\n\n\n\n\n\n\nノート\n\n\n\nWSL DETECTED: We recommend using Docker Desktop for Windows.と出てくるが、Docker Desktopを推奨する旨のアラートメッセージなので無視して良い。20秒ほど待つと+ sh -c apt-get -qq update &gt;/dev/nullが表示され、インストールが開始する。\n\n\n... 中略 ...\n\nINFO: Docker daemon enabled and started\n\n+ sh -c docker version\n\n... 中略 ...\nこのようにDockerデーモンが開始した旨のメッセージが出たらインストール完了。\n次に、sudoなしでもdockerコマンドを使えるようにするため、以下のコマンドを実行し、現在のユーザーに権限を付与する。\n\n\nbash\n\nsudo usermod -aG docker $USER\n\n権限設定を反映するため、exitで一度WSLを抜け、wslで再ログインする。以下のコマンドでクライアントとサーバー（デーモン）の双方が動作しているか確認できたら、セットアップ完了。\n\n\nbash\n\ndocker version\n\n\n\n\n\n\n\nヒントデーモンに接続できないエラーが出る場合\n\n\n\n\n\nfailed to connect to the docker API at unix:///var/run/docker.sock... や Cannot connect to the Docker daemon... などと表示される場合は、Dockerデーモンが起動していないか応答していない可能性があるので、以下のコマンドでサービスを起動（再起動）する。\n\n\nbash\n\nsudo service docker restart\n\n* Starting Docker: dockerと表示されたらdockerコマンドが使えるようになる。\n\n\n\n\n\nDocker Desktopをインストールすると、LinuxエンジンとDockerのCLIツールが一括でセットアップされるため、よほどのことがない限りはDesktop版のインストールを推奨する。\n\nmacOS版Docker Desktop\n\nインストール完了後は、アプリケーションからDocker Desktopを起動しておく。起動していない状態でターミナルからdockerコマンドを実行すると、failed to connect to the docker API at unix:///Users/&lt;ユーザー名&gt;/.docker/run/docker.sock...というエラーが表示される。\n\n\n\n\n\n\nヒントCLIツールのみでは動作しない\n\n\n\nMacにおいて、Homebrew等でCLIツールをインストールするだけではDockerは動作しない。Dockerは「操作を行うCLI」と「実行を担うLinuxエンジン」で構成されるが、macOS上には肝心のLinuxエンジンが存在しないためである。\n\n\n\n図 1.2: CLIだけの場合とDocker Desktopの違い\n\n\n\n\n\n\n\n\n\n\nターミナルを開き、以下のコマンドを実行してDockerをインストールする。\n\n\nbash\n\ncurl -fsSL https://get.docker.com -o get-docker.sh\nsudo sh get-docker.sh\n\nsudoは管理者権限で実行するコマンドなので、パスワードを聞かれたら入力する。パスワードを忘れてしまった場合は、付録 Bを参照する。\n...\nINFO: Docker daemon enabled and started\n\n+ sh -c docker version\n...\n上のようにDockerデーモンが開始した旨のメッセージが出たらインストール完了。\n次に、sudoなしでもdockerコマンドを使えるようにするため、以下のコマンドを実行し、現在のユーザーに権限を付与する。\n\n\nbash\n\nsudo usermod -aG docker $USER\n\n権限設定を反映するため、一度ログアウトして再ログインする（または newgrp docker を実行する）。以下のコマンドでクライアントとサーバー（デーモン）の双方が動作しているか確認できたら、セットアップ完了。\n\n\nbash\n\ndocker version\n\n\n\n\n\n\n\nヒントデーモンに接続できないエラーが出る場合\n\n\n\n\n\nfailed to connect to the docker API at unix:///var/run/docker.sock...（バージョンによってはCannot connect to the Docker daemon... ）と表示される場合は、Dockerデーモンが起動していないか応答していない可能性があるので、以下のコマンドでサービスを起動（再起動）する。\n\n\nbash\n\nsudo systemctl restart docker",
+    "crumbs": [
+      "サーバー編",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Dockerのセットアップ</span>"
+    ]
+  },
+  {
+    "objectID": "server-docker.html#dockerアカウントの作成とログイン",
+    "href": "server-docker.html#dockerアカウントの作成とログイン",
+    "title": "1  Dockerのセットアップ",
+    "section": "1.2 Dockerアカウントの作成とログイン",
+    "text": "1.2 Dockerアカウントの作成とログイン\nDockerのイメージをプルするには、Docker Hubアカウントが必要となる。\n\nDocker Hub\n\n\n1.2.1 Dockerアカウントの作成\n\nDocker Hubのトップページ右上の「Sign Up」をクリック。\n\n\n\n\n\n図 1.3: Docker Hubのトップページ\n\n\n\n\n\n\n\n\n新規登録フォームに必要事項を入力し、「Sign Up」をクリック。Usernameはログイン時に使うので覚えておくこと。\n\n\n\n\n\n図 1.4: Docker Hubの新規登録フォーム\n\n\n\n\n\n\n\n\n\n\n\n\n\n警告注意\n\n\n\nCLIでログインする際に、コマンドライン上にパスワードを入力する必要があるので、ブラウザに遷移しないとログインできないサードパーティーログイン（GoogleやGitHubのアカウントで登録）は使用しない。\n\n\n\n登録完了すると自動でサインインページが開く。ブラウザ上では特にログインの必要はないのでそのままウィンドウを閉じて良い。\n\n\n\n1.2.2 Docker CLIにログイン\nWSLのターミナルを開き、以下を実行。&lt;username&gt;に先ほど作成したDockerアカウントのユーザー名を入力。\n\n\nbash\n\ndocker login -u &lt;username&gt;\n\nPassword:と表示されるので、パスワードを入力。ログインに成功するとLogin Succeededと表示される。",
+    "crumbs": [
+      "サーバー編",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Dockerのセットアップ</span>"
+    ]
+  },
+  {
+    "objectID": "server-apptainer.html",
+    "href": "server-apptainer.html",
+    "title": "2  Apptainerのセットアップ",
+    "section": "",
+    "text": "2.1 Apptainerのインストール\n以下のように、aptのパッケージリストの更新と、リポジトリの追加を行い、Apptainer本体をインストールする。\nパッケージリストの更新\nリポジトリの追加\nApptainerのインストール\n以下のコマンドでバージョンが出てきたらインストールが完了している。",
+    "crumbs": [
+      "サーバー編",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Apptainerのセットアップ</span>"
+    ]
+  },
+  {
+    "objectID": "server-apptainer.html#apptainerのインストール",
+    "href": "server-apptainer.html#apptainerのインストール",
+    "title": "2  Apptainerのセットアップ",
+    "section": "",
+    "text": "ノート\n\n\n\nApptainerのインストールは、サーバー側のみでよい。\n\n\n\n\n\n\n\n\nヒントApptainerとは\n\n\n\n\n\n\nApptainer（旧名: Singularity）は、HPC (High Performance Computing) 環境向けに開発されたコンテナプラットフォームである。Dockerと違い、コマンドの実行に管理者権限が不要なため、共用のサーバーなどで管理者権限を持つアカウントを持っていない場合に有効である。\n\n\n\n\n\n\n\n\n\nbash\n\nsudo apt update\n\n\n\n\nbash\n\nsudo apt install -y software-properties-common\nsudo add-apt-repository -y ppa:apptainer/ppa\n\n\n\n\nbash\n\nsudo apt install -y apptainer\n\n\n\n\nbash\n\napptainer -v",
+    "crumbs": [
+      "サーバー編",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Apptainerのセットアップ</span>"
+    ]
+  },
+  {
+    "objectID": "server-deploy.html",
+    "href": "server-deploy.html",
+    "title": "3  サーバーのデプロイ",
+    "section": "",
+    "text": "3.1 ディレクトリの作成\nまず、サーバー上にバックエンド用のディレクトリを作成する。",
+    "crumbs": [
+      "サーバー編",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>サーバーのデプロイ</span>"
+    ]
+  },
+  {
+    "objectID": "server-deploy.html#ディレクトリの作成",
+    "href": "server-deploy.html#ディレクトリの作成",
+    "title": "3  サーバーのデプロイ",
+    "section": "",
+    "text": "bash\n\ncd ~\nmkdir sakaki-map\ncd sakaki-map",
+    "crumbs": [
+      "サーバー編",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>サーバーのデプロイ</span>"
+    ]
+  },
+  {
+    "objectID": "server-deploy.html#デプロイスクリプトの作成",
+    "href": "server-deploy.html#デプロイスクリプトの作成",
+    "title": "3  サーバーのデプロイ",
+    "section": "3.2 デプロイスクリプトの作成",
+    "text": "3.2 デプロイスクリプトの作成\nDocker Hubで公開されているイメージ（yumachin2003/sakaki-map-backend）をApptainerのイメージ（server.sh）に変換し、サーバーを再起動するまでを1つのスクリプトにまとめる。Nanoというテキストエディタを使うことにより、メモ帳などのテキストエディタを起動できないCLI環境でも直接テキストファイルを作成・編集できる。\n\n\n\n図 3.1: Nanoエディターでのテキスト編集の様子\n\n\n\n\n\n\nNanoエディタでstart_server.shを新規作成する。\n\n\nbash\n\nnano start_server.sh\n\n以下の内容を貼り付け、CtrlCtrl + OO で保存、CtrlCtrl + XX でNanoエディタを閉じる。\n\n\nserver:~/sakaki-map/start_server.sh\n\n#!/bin/bash\n# 設定: インスタンス名とイメージ名\nINSTANCE_NAME=\"sakaki-map\"\nIMAGE_NAME=\"server.sif\"\nSERVICE_NAME=\"sakaki-map.service\"\nREPO=\"yumachin2003/sakaki-map-backend\"\n\n# 引数の解析\nSKIP_BUILD=false\nfor arg in \"$@\"; do\n    if [ \"$arg\" == \"--skip-build\" ] || [ \"$arg\" == \"-s\" ]; then\n        SKIP_BUILD=true\n    fi\ndone\n\necho \"--- 🚀 $INSTANCE_NAME のデプロイを開始します ---\"\n\n# 0. SIFの準備\ncd ~/sakaki-map\n\nif [ \"$SKIP_BUILD\" = true ]; then\n    echo \"⏭️  ビルドをスキップします。\"\n    if [ ! -f \"$IMAGE_NAME\" ]; then\n        echo \"❌ エラー: $IMAGE_NAME が見つかりません。ビルドが必要です。\"\n        exit 1\n    fi\nelse\n    echo \"🔍 Docker Hub から最新のバックエンドタグを取得中...\"\n    RESPONSE=$(curl -s -f \"https://hub.docker.com/v2/repositories/${REPO}/tags/?page_size=20\")\n\n    if [ $? -ne 0 ] || [ -z \"$RESPONSE\" ]; then\n        echo \"⚠️  タグの取得に失敗しました。'latest' を使用します。\"\n        TAG=\"latest\"\n    else\n        TAG=$(echo \"$RESPONSE\" | grep -o '\"name\": *\"[^\"]*\"' | sed 's/\"name\": *\"\\([^\"]*\\)\"/\\1/' | grep \"^v\" | sort -V -r | head -n 1)\n        [ -z \"$TAG\" ] && TAG=\"latest\"\n    fi\n    echo \"✨ 使用するタグ: $TAG\"\n\n    DOCKER_IMAGE=\"docker://${REPO}:${TAG}\"\n    echo \"🏗️  Docker イメージを SIF に変換しています ($IMAGE_NAME)...\"\n    if ! apptainer build --force \"$IMAGE_NAME\" \"$DOCKER_IMAGE\"; then\n        echo \"❌ エラー: SIFの作成に失敗しました。\"\n        exit 1\n    fi\nfi\n\n# 1. 必要なディレクトリの準備\nmkdir -p logs instance static/uploads\n\n# 2. Systemd サービスを利用した再起動\necho \"🔄 Systemd サービスを再起動しています...\"\n\nsystemctl --user daemon-reload\nsystemctl --user restart \"$SERVICE_NAME\"\n\n# 3. 起動確認\nif [ $? -eq 0 ]; then\n    echo \"--- ✅ デプロイ完了 ---\"\n    echo \"* \\`journalctl --user -u sakaki-map.service -f\\` でログを確認できます。\"\nelse\n    echo \"❌ エラー: サービスの起動に失敗しました。\"\n    exit 1\nfi\n\n作成したスクリプトに実行権限を付与する。\n\n\nbash\n\nchmod +x start_server.sh\n\n\n\n\n\n\n\nノート使用するイメージのタグ\n\n\n\nイメージには、バージョンを表すタグ（v0.5.3など）が付いている。スクリプトはDocker Hubからvで始まるタグのうち最新のものを自動で選ぶため、タグを手で指定する必要はない。タグを取得できなかった場合はlatestを使用する。\nスクリプトの実行時に表示される✨ 使用するタグ:の値が、Docker HubのTagsページに表示されている最新のタグと同じであれば、最新のバージョンがデプロイされている。\n\n\n\n\n\n\n\n\nヒントSIFの作成をスキップする\n\n\n\nSIFファイルの作成には時間がかかるため、nginx.confやサービスの設定を変更しただけでイメージを更新しない場合は、-s（--skip-build）オプションを付けると再起動のみを行う。\n\n\nbash\n\n./start_server.sh -s",
+    "crumbs": [
+      "サーバー編",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>サーバーのデプロイ</span>"
+    ]
+  },
+  {
+    "objectID": "server-deploy.html#nginxの設定",
+    "href": "server-deploy.html#nginxの設定",
+    "title": "3  サーバーのデプロイ",
+    "section": "3.3 nginxの設定",
+    "text": "3.3 nginxの設定\nコンテナの中では、Webサーバーのnginxと、Flaskのアプリを動かすGunicornが一緒に動作する。サーバーの一番前で動いているApacheから転送されたリクエストをnginxが受け取り、API（/sakaki-map-xc/api/）へのリクエストだけをGunicornに渡す。\n\n\n\n図 3.2: サーバーの構成\n\n\n\n\n\n\n\n\n\n\n\n\nノートクロスチェックで使用するポート番号\n\n\n\n本番のさかき思い出マップは、nginxに5002番、Gunicornに5001番のポートを使用している。しかし、クロスチェックでは本番のシステムと同じサーバーにデプロイするため、同じポート番号のままだと競合して起動できない。そこで、以下のようにポート番号をずらしている。\n\n\n\n図 3.3: 本番のデプロイとクロスチェック時のポート番号\n\n\n\n\n\n\nまた、URLのパスも本番と分けている。本番のアプリはhttps://www.sekilab.org/sakaki-map/api/に接続するが、クロスチェック用のアプリ（チャプター 5）はhttps://www.sekilab.org/sakaki-map-xc/api/に接続する。\n\n\n\n\n本番\nクロスチェック\n\n\n\n\nURLのパス\n/sakaki-map/\n/sakaki-map-xc/\n\n\nnginx\n5002番\n5011番\n\n\nGunicorn\n5001番\n5012番\n\n\n\nサーバーの443番ポートで待ち受けているApacheは、/sakaki-map-xc/へのリクエストをクロスチェック用の5011番へ転送するように設定済みである。そのため、本書の手順でApacheの設定を変更する必要はない。 \n\n\nNanoエディタでnginx.confを新規作成する。\n\n\nbash\n\nnano nginx.conf\n\n以下の内容を貼り付けて保存する。\n\n\nserver:~/sakaki-map/nginx.conf\n\nworker_processes 1;\npid /tmp/nginx.pid;\nerror_log /app/logs/nginx_error.log warn;\n\nevents {\n    worker_connections 1024;\n}\n\nhttp {\n    include       /etc/nginx/mime.types;\n    default_type  application/octet-stream;\n\n    client_body_temp_path /tmp/client_temp;\n    proxy_temp_path       /tmp/proxy_temp;\n    fastcgi_temp_path     /tmp/fastcgi_temp;\n    uwsgi_temp_path       /tmp/uwsgi_temp;\n    scgi_temp_path        /tmp/scgi_temp;\n\n    server {\n        listen 5011 default_server;\n\n        access_log /app/logs/nginx_access.log;\n        error_log /app/logs/nginx_error.log;\n\n        # APIへのリクエストをGunicorn（5012番）へ転送する\n        # Flaskは/sakaki-map/api/で待ち受けているため、パスを書き換えて渡す\n        location /sakaki-map-xc/api/ {\n            proxy_pass http://127.0.0.1:5012/sakaki-map/api/;\n            proxy_set_header Host $host;\n            proxy_set_header X-Real-IP $remote_addr;\n            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;\n            proxy_set_header X-Forwarded-Proto https;\n        }\n\n        # API以外のリクエストには404を返す\n        location / {\n            return 404;\n        }\n    }\n}\n\n\n\n\n\n\n\nノート\n\n\n\nlocationの/sakaki-map-xc/api/に一致したリクエストは、proxy_passの最後に書いたパスに置き換えて転送される。たとえば/sakaki-map-xc/api/memoriesへのリクエストは、Flaskには/sakaki-map/api/memoriesとして届く。これにより、Dockerイメージ（Flaskのコード）を本番と同じまま、URLのパスだけを分けられる。\nnginx.confはSIFファイルの中には含まれず、サービスの設定でコンテナ内の/etc/nginx/nginx.confに結び付けて読み込ませる。そのため、nginx.confを変更したときは、SIFファイルを作り直さずに再起動するだけ（./start_server.sh -s）で反映される。",
+    "crumbs": [
+      "サーバー編",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>サーバーのデプロイ</span>"
+    ]
+  },
+  {
+    "objectID": "server-deploy.html#サービスの設定",
+    "href": "server-deploy.html#サービスの設定",
+    "title": "3  サーバーのデプロイ",
+    "section": "3.4 サービスの設定",
+    "text": "3.4 サービスの設定\nコンテナをサーバーの起動時に自動で立ち上げ、停止したときにも自動で再起動させるため、systemdのサービスとして登録する。管理者権限がなくても使えるよう、ユーザー単位のサービス（systemctl --user）として作成する。\nユーザー単位のサービスファイルを置くディレクトリを作成する。\n\n\nbash\n\nmkdir -p ~/.config/systemd/user\n\nNanoエディタでsakaki-map.serviceを新規作成する。\n\n\nbash\n\nnano ~/.config/systemd/user/sakaki-map.service\n\n以下の内容を貼り付けて保存する。\n\n\nserver:~/.config/systemd/user/sakaki-map.service\n\n[Unit]\nDescription=sakaki-map Apptainer Service (User Mode)\nAfter=network.target\n\n[Service]\nWorkingDirectory=%h/sakaki-map\nExecStartPre=-/usr/bin/apptainer instance stop sakaki-map\n\n# メインコマンド\nExecStart=/usr/bin/apptainer exec \\\n  --bind %h/sakaki-map/nginx.conf:/etc/nginx/nginx.conf:ro \\\n  --bind %h/sakaki-map/instance:/app/instance \\\n  --bind %h/sakaki-map/logs:/app/logs \\\n  %h/sakaki-map/server.sif \\\n  /bin/bash -c \"mkdir -p /tmp/client_temp && cd /app && gunicorn --bind 127.0.0.1:5012 --workers 1 'app:app' & sleep 5 && exec nginx -g 'daemon off;'\"\n\nRestart=always\nRestartSec=5\n\n[Install]\nWantedBy=default.target\n\nサービスを有効にして、サーバーの起動時に自動で立ち上がるようにする。\n\n\nbash\n\nsystemctl --user daemon-reload\nsystemctl --user enable sakaki-map.service\n\n\n\n\n\n\n\n重要ログアウト後もサービスを動かし続ける\n\n\n\nユーザー単位のサービスは、通常はそのユーザーがログアウトすると停止する。ログアウト後やサーバーの再起動後も動かし続けるには、以下のコマンドでlingerを有効にしておく。\n\n\nbash\n\nloginctl enable-linger $USER\n\nloginctl show-user $USER --property=LingerでLinger=yesと表示されれば有効になっている。\n\n\n\n\n\n\n\n\nヒントGunicornのワーカー数\n\n\n\nGunicornは、--workersで指定した数のプロセスを立ち上げてリクエストを並行して処理する。しかし、さかき思い出マップのバックエンドは、パスキーの登録・ログインの途中で使う一時的なデータ（チャレンジ）をプロセスのメモリ上に保存している。ワーカーを2つ以上にすると、登録・ログインの開始と完了のリクエストが別のプロセスに届いた場合に、チャレンジが見つからず失敗してしまう。\nそのため、--workersは必ず1のままにすること。DockerイメージのDockerfileでは--workers 4が指定されているが、サービスの設定で起動コマンドを指定しているため、こちらの1が使われる。",
+    "crumbs": [
+      "サーバー編",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>サーバーのデプロイ</span>"
+    ]
+  },
+  {
+    "objectID": "server-deploy.html#サーバーの起動",
+    "href": "server-deploy.html#サーバーの起動",
+    "title": "3  サーバーのデプロイ",
+    "section": "3.5 サーバーの起動",
+    "text": "3.5 サーバーの起動\nデプロイスクリプトを実行する。初回はDockerイメージのダウンロードとSIFファイルへの変換が行われるため、数分かかる。\n\n\nbash\n\ncd ~/sakaki-map\n./start_server.sh\n\n--- 🚀 sakaki-map のデプロイを開始します ---\n🔍 Docker Hub から最新のバックエンドタグを取得中...\n✨ 使用するタグ: v0.5.3\n🏗️  Docker イメージを SIF に変換しています (server.sif)...\n...\n🔄 Systemd サービスを再起動しています...\n--- ✅ デプロイ完了 ---\nこのようにデプロイ完了と表示されたら、サービスの状態を確認する。\n\n\nbash\n\nsystemctl --user status sakaki-map.service\n\nActive: active (running)と表示されていれば、コンテナが起動している。\n\n\n\n\n\n\nヒントうまく起動しない場合\n\n\n\n\n\nサービスのログは、以下のコマンドで確認できる（CtrlCtrl + CC で終了）。\n\n\nbash\n\njournalctl --user -u sakaki-map.service -f\n\nnginxのログは、サーバーのlogsフォルダに書き出される。\n\n\nbash\n\ntail -n 30 ~/sakaki-map/logs/nginx_error.log\n\nよくある原因は以下の通りである。\n\n\n\n\n\n\n\n表示\n原因\n\n\n\n\nAddress already in use\n5011番・5012番ポートを、他のアプリやサービスが使用している\n\n\nmount source ... doesn't exist\n結び付ける先のファイル・フォルダ（nginx.conf、instance、logs）がない\n\n\nserver.sif が見つかりません\n-sオプションを付けて実行したが、SIFファイルがまだ作られていない\n\n\n\n\n\n\n\n3.5.1 データベース\nデータベース（SQLite）は、バックエンドの起動時に自動で作成されるため、事前の準備は不要である。\nSIFファイルは読み取り専用のため、コンテナの中にはデータベースを保存できない。そこで、サービスの設定の--bind %h/sakaki-map/instance:/app/instanceにより、サーバーのinstanceフォルダを、Flaskがデータベース（sakaki_map.db）を保存するコンテナ内の/app/instanceとして見せている。これにより、データベースはサーバー側に保存され、コンテナを再起動してもデータが消えない。\ninstanceフォルダは、デプロイスクリプトのmkdir -p logs instance static/uploadsで作成される。結び付ける先のフォルダが存在しないとコンテナが起動しないため、このバインドとフォルダの作成はセットで必要である。\n初回の起動後、instanceフォルダにsakaki_map.dbが作られていることを確認する。\n\n\nbash\n\nls ~/sakaki-map/instance\n\n新しく作成されたデータベースには、アカウントも思い出も登録されていない。すでに動いているサーバーからデータを引き継ぐ場合は、そのサーバーのinstance/sakaki_map.dbをコピーしてから起動する。\n\n\n3.5.2 サーバー内からの確認\nサーバー上で、nginx（5011番）を経由してAPIにアクセスし、思い出の一覧を取得する。\n\n\nbash\n\ncurl -i http://localhost:5011/sakaki-map-xc/api/memories\n\nHTTP/1.1 200 OK\nServer: nginx/1.26.3\nContent-Type: application/json\n...\n\n[]\n200 OKと表示され、JSONが返ってくれば、nginxとGunicorn（Flask）の両方が動作している。データベースを新しく作成した場合は、思い出が登録されていないため[]（空の配列）が返る。\nAPI以外のパスにアクセスした場合は、nginxの設定の通り404が返る。\n\n\nbash\n\ncurl -i http://localhost:5011/\n\nHTTP/1.1 404 Not Found\n...\n\n\n\n\n\n\nヒント確認がうまくいかない場合\n\n\n\n\n\n\n\n\n結果\n原因\n\n\n\n\nConnection refused\nnginxが起動していない。サーバーの起動のログを確認する\n\n\n502 Bad Gateway\nnginxは動いているが、Gunicorn（5012番）が起動していない\n\n\n404 Not Found（APIのパスで）\nURLの/sakaki-map-xc/api/の部分が間違っている\n\n\n\n\n\n\n\n\n3.5.3 外部からの確認\n最後に、サーバーの外から、アプリと同じURLでアクセスできるかを確認する。サーバーではなく、手元のPCのターミナル（PowerShellやWSL）で以下を実行する。\n\n\nbash\n\ncurl -i https://www.sekilab.org/sakaki-map-xc/api/memories\n\nHTTP/1.1 200 OK\n...\nServer: nginx/1.26.3\n...\n\n[]\nサーバー内からの確認と同じく200 OKとJSONが返れば、Apacheからクロスチェック用のnginx（5011番）までつながっている。データベースを新しく作成した場合は[]（空の配列）が返るため、本番のシステム（/sakaki-map/）ではなく、今回デプロイしたシステムに届いていることも確かめられる。\n\n\n\n\n\n\nヒント確認がうまくいかない場合\n\n\n\n\n\nレスポンスのServer:の行を見ると、どこで止まっているかがわかる。\n\n\n\n結果\n原因\n\n\n\n\n502・503（Server: Apache）\nコンテナが起動していない。サーバー内からの確認を先に行う\n\n\n404 Not Found（Server: Apache）\nApacheが/sakaki-map-xc/を転送していない。URLのパスを確認する\n\n\n404 Not Found（Server: nginx）\nnginxには届いているが、URLの/api/以降が間違っている\n\n\n思い出のデータが返ってくる\n本番のシステムにつながっている。URLが/sakaki-map-xc/になっているか確認する",
+    "crumbs": [
+      "サーバー編",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>サーバーのデプロイ</span>"
+    ]
+  },
+  {
+    "objectID": "app-prepare.html",
+    "href": "app-prepare.html",
+    "title": "4  Xcodeのセットアップ",
+    "section": "",
+    "text": "4.1 Xcodeのインストール\niOSのアプリをビルドするには、基本的にmacOSとXcodeが必要である。本項では、Xcodeのセットアップについて説明\n公式の方法を用いたXcodeのインストールには、2つの方法がある。\n▼ タブのタイトルをクリックして内容を切り替え",
+    "crumbs": [
+      "アプリ編",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Xcodeのセットアップ</span>"
+    ]
+  },
+  {
+    "objectID": "app-prepare.html#xcodeのインストール",
+    "href": "app-prepare.html#xcodeのインストール",
+    "title": "4  Xcodeのセットアップ",
+    "section": "",
+    "text": "App StoreからApple Developerサイトから\n\n\nXcodeの最新版は、通常のアプリケーション同様に、App Store（WindowsでいうMicrosoft Store）からインストールすることができる。\nXcode - App Store\n\n\n\n図 4.2: App StoreでのXcode\n\n\n\n\n\n\nしかし、App Store版のXcodeはAppleシリコン版しか配信されておらず、私のMacbookのようにIntelプロセッサで動くMacは別の方法でインストールする必要がある。\n\n\nApple Developerサイトでは、Appleシリコン版だけでなくユニバーサル版もダウンロード可能である。\n\n\n\n図 4.3: Apple DeveloperサイトでのXcodeのダウンロード\n\n\n\n\n\n\n図 4.3のように、赤枠の「Xcode 26.6 Universal &gt;」の部分をクリックすると、Xcode_26.6_Universal.xipというファイルがダウンロードされる。\nインストールされたら開き、ファイルを展開する4 と、Xcode.appが生成される。\n\n\n\n図 4.4: 展開後のXcode.app\n\n\n\n\n\n\nこのXcode.appをアプリケーションフォルダ（/Applications）に移動すると、インストールが完了する。",
+    "crumbs": [
+      "アプリ編",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Xcodeのセットアップ</span>"
+    ]
+  },
+  {
+    "objectID": "app-prepare.html#xcodeの初回起動",
+    "href": "app-prepare.html#xcodeの初回起動",
+    "title": "4  Xcodeのセットアップ",
+    "section": "4.2 Xcodeの初回起動",
+    "text": "4.2 Xcodeの初回起動\nXcode.appを開くと、最初にXcodeの利用に関する「Xcode and Apple SDKs Agreement」のライセンス契約内容が表示されるので、「Agree」を押して同意する。\nその後、コンポーネントのインストール画面が表示されるので、チェックをつけて「Install」を押す。macOSはビルトインなのでマスト、今回はiOSアプリのビルドのため、iOSにもチェックをつける。あとは任意。\n\n\n\n図 4.5: コンポーネントの選択\n\n\n\n\n\n\nその後、インストールの許可画面が表示されるので、Touch IDで管理者認証をする（図 4.6）と、コンポーネントのインストールが開始される（図 4.7）。\n\n\n\n\n\n\n図 4.6: Touch IDによる管理者認証\n\n\n\n\n\n\n\n\n\n\n\n図 4.7: コンポーネントのインストール\n\n\n\n\n\n\n\n\n\nコンポーネントのインストールが完了し、図 4.8のようなスタート画面が表示されれば、Xcodeのセットアップは完了である。\n\n\n\n図 4.8: Xcodeのスタート画面",
+    "crumbs": [
+      "アプリ編",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Xcodeのセットアップ</span>"
+    ]
+  },
+  {
+    "objectID": "app-prepare.html#footnotes",
+    "href": "app-prepare.html#footnotes",
+    "title": "4  Xcodeのセットアップ",
+    "section": "",
+    "text": "どちらにしろ契約したプラン（Managed Server Plan）には管理者権限がないため、Xcodeをユーザー自身でインストールすることはできない。↩︎\n⌘⌘ + SPACESPACEで「  Spotright検索」が出てくるので、そこから「ターミナル」と検索する。↩︎\nmacOSにおけるDockとは、画面下のアプリなどのアイコンが並んだバーのこと。↩︎\n認証情報の確認と高圧縮率により、展開が完了するまで5〜10分程度かかる。↩︎",
+    "crumbs": [
+      "アプリ編",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Xcodeのセットアップ</span>"
+    ]
+  },
+  {
+    "objectID": "app-build.html",
+    "href": "app-build.html",
+    "title": "5  アプリのビルド",
+    "section": "",
+    "text": "5.1 プロジェクトリポジトリのクローン\nアプリのソースコードは、GitHub1 のリモートリポジトリ2 で管理している。リポジトリは公開されているので、Xcodeを使ってクローン3 することができる。\nまずはXcodeを起動し、図 5.1のようなウェルカムウィンドウが出るので「Clone Git Repository…」を選択。\n図 5.2の画面になるので、このURLをコピーして貼り付ける。ウィンドウ右下の「Clone」を押す。\n認証（Verifying）が完了すると、保存先を聞かれる。\nクローン（Cloning）が完了すると、プロジェクトが自動的に開かれる。",
+    "crumbs": [
+      "アプリ編",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>アプリのビルド</span>"
+    ]
+  },
+  {
+    "objectID": "app-build.html#プロジェクトリポジトリのクローン",
+    "href": "app-build.html#プロジェクトリポジトリのクローン",
+    "title": "5  アプリのビルド",
+    "section": "",
+    "text": "図 5.1: Xcodeのウェルカムウィンドウ\n\n\n\n\n\n\n\nhttps://github.com/yumachin2003/sakaki-map-ios\n\n\n\n図 5.2: リポジトリのURLの入力\n\n\n\n\n\n\n\n\n\n\n\n\n\nノート\n\n\n\nクロスチェックのような一時的なプロジェクトなら、アクセスしやすいデスクトップがいいだろう。\n\n\n\n\n\n図 5.3: プロジェクトの保存先の選択\n\n\n\n\n\n\n\n\n\n\n\n\n\nヒント\n\n\n\n一度開いたプロジェクトは、最近開いたものとして保存され、オープニング画面の右側に履歴として残るので、ここからプロジェクトを開くことも可能である。\n\n\n\n図 5.4: ウェルカムウィンドウに残るプロジェクトの履歴",
+    "crumbs": [
+      "アプリ編",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>アプリのビルド</span>"
+    ]
+  },
+  {
+    "objectID": "app-build.html#クロスチェック用スキームの選択",
+    "href": "app-build.html#クロスチェック用スキームの選択",
+    "title": "5  アプリのビルド",
+    "section": "5.2 クロスチェック用スキームの選択",
+    "text": "5.2 クロスチェック用スキームの選択\nXcodeのツールバーで、スキーム（Scheme）をsakaki-map-ios CrossCheckに切り替えてからビルドする。\n\n\n\n図 5.5: スキームの選択\n\n\n\n\n\n\nこのスキームでビルドしたアプリは、本番のアプリと次の点が異なる。\n\n\n\n\n\n\n\n\n\n本番（sakaki-map-ios）\nクロスチェック（sakaki-map-ios CrossCheck）\n\n\n\n\n接続先\nhttps://www.sekilab.org/sakaki-map/api/\nhttps://www.sekilab.org/sakaki-map-xc/api/\n\n\nアカウント管理方法\nパスキー\nユーザー名とパスワード\n\n\nホーム画面の名前\nさかき思い出マップ\nさかき思い出マップ XC\n\n\n\n\n\n\n\n\n\n重要\n\n\n\nスキームがsakaki-map-iosのままだと、本番のサーバーにつながってしまう。ビルドの前に必ず確認する。",
+    "crumbs": [
+      "アプリ編",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>アプリのビルド</span>"
+    ]
+  },
+  {
+    "objectID": "app-build.html#実行先の指定",
+    "href": "app-build.html#実行先の指定",
+    "title": "5  アプリのビルド",
+    "section": "5.3 実行先の指定",
+    "text": "5.3 実行先の指定\nスキームの右にある実行先（Run Destination）を押し、「iOS Simulators」の中からiPhoneのシミュレーター（例：iPhone 17 Pro）を選ぶ。アプリはiOS 26.0以降で動くため、iOS 26.0以降のシミュレーターを選ぶこと。\n\n\n\n図 5.6: 実行先の選択\n\n\n\n\n\n\n\n\n\n\n\n\n警告注意\n\n\n\n「Any iOS Simulator Device」は、ビルドだけを行うための実行先である。これを選んだままだと、ビルドはできてもシミュレーターでアプリを起動できない。\n\n\n表示されるシミュレーターの機種は、Macにインストールされているものによって異なる。iOS 26.0以降であれば、どの機種を選んでもよい。iOS 26以降のシミュレーターがあるかどうかは、以下のコマンドで確認できる4。\n\n\nzsh\n\nxcrun simctl list runtimes",
+    "crumbs": [
+      "アプリ編",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>アプリのビルド</span>"
+    ]
+  },
+  {
+    "objectID": "app-build.html#ビルドの実行",
+    "href": "app-build.html#ビルドの実行",
+    "title": "5  アプリのビルド",
+    "section": "5.4 ビルドの実行",
+    "text": "5.4 ビルドの実行\nXcodeで⌘⌘ + RRを押すと、ビルドが始まる。ビルドが終わると、選んだシミュレーターが「Simulator」アプリとして起動し、画面上にiPhoneが表示される。ビルドしたアプリは自動的に起動する。\n\n\n\n図 5.7: XcodeとSimulatorを開いた状態\n\n\n\n\n\n\nビルドの進み具合は、上部のツールバーの中央に表示される。初回はビルドに加えてシミュレーターの起動にも時間がかかるため、アプリが開くまで数分かかることがある。2回目以降は、変更した部分だけをビルドするため速くなる。\nシミュレーターのホーム画面に戻ったとき、アプリが「さかき思い出マップ XC」という名前で追加されていれば、クロスチェック用のスキームでビルドできている。\n\n\n\n\n\n\nヒントアプリを止める・もう一度起動する\n\n\n\nアプリを止めるときは、⌘⌘ + ..を押す。止めたあとも、シミュレーターのホーム画面からアプリを開けば、そのまま使うことができる。\n\n\n\n\n\n\n\n\n警告ビルドに失敗した場合\n\n\n\nビルドに失敗すると、ツールバーに  が表示される。これを押すと、左側のナビゲーターにエラーの一覧が表示される。まずは、スキームがsakaki-map-ios CrossCheckになっているか、実行先がiOS 26.0以降のシミュレーターになっているかを確認する。",
+    "crumbs": [
+      "アプリ編",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>アプリのビルド</span>"
+    ]
+  },
+  {
+    "objectID": "app-build.html#footnotes",
+    "href": "app-build.html#footnotes",
+    "title": "5  アプリのビルド",
+    "section": "",
+    "text": "GitHubとは、Gitというソースコード履歴管理ツールで管理されたコードをクラウド上にアップロードし、コードの共有や共同編集をするためのサービス。↩︎\nGitにおけるリポジトリとは、Gitでソースコードや変更履歴を保存・管理する場所のこと。特にGitHubなどのクラウド上にあるものをリモートリポジトリと呼ぶ。↩︎\nGitにおけるクローンとは、リモートリポジトリから最新の状態をコピーすること。↩︎\nXcodeのセットアップで提示したものと同じである。↩︎",
+    "crumbs": [
+      "アプリ編",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>アプリのビルド</span>"
+    ]
+  },
+  {
+    "objectID": "wsl.html",
+    "href": "wsl.html",
+    "title": "付録 A — WSLのセットアップ",
+    "section": "",
+    "text": "PowerShellを管理者権限で起動し、\nを実行。\nインストールが完了したら、PowerShellを再起動する。\n次に、以下のコマンドでWSLにUbuntuをインストールする。\n次にアカウント設定に進み、Create a default Unix user account:と聞かれるので、デフォルトのユーザー名を指定。New password:でパスワードを指定し、Retype new password:で確認のため再度入力。passwd: password updated successfllyと出てきたらセットアップ完了。",
+    "crumbs": [
+      "付録",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>WSLのセットアップ</span>"
+    ]
+  },
+  {
+    "objectID": "wsl.html#footnotes",
+    "href": "wsl.html#footnotes",
+    "title": "付録 A — WSLのセットアップ",
+    "section": "",
+    "text": "特に古いバージョンのWindows 10で出やすい。↩︎\nWindows 11 24H2 以降の場合。23H2 以前は「アプリ ＞ オプション機能 ＞ Windows のその他の機能」、Windows 10 は「アプリ ＞ アプリと機能 ＞ オプション機能 ＞ Windows のその他の機能」の順に選択する。どのバージョンでも、スタートメニューで「Windows の機能の有効化または無効化」と検索すれば同じ画面を開ける。↩︎",
+    "crumbs": [
+      "付録",
+      "<span class='chapter-number'>A</span>  <span class='chapter-title'>WSLのセットアップ</span>"
+    ]
+  },
+  {
+    "objectID": "linux-pw-reset.html",
+    "href": "linux-pw-reset.html",
+    "title": "付録 B — Linuxのパスワードを忘れてしまった場合",
+    "section": "",
+    "text": "sudoを実行したときに聞かれるのは、root（管理者）のパスワードではなく、自分のユーザーのパスワードである。WSLの場合は、付録 AでUbuntuをインストールしたときにNew password:で決めたパスワードがこれにあたる。\nこのパスワードを忘れても、管理者（root）の権限で新しいパスワードを設定し直せる。元のパスワードを調べることはできないため、新しいパスワードに置き換える。\n\n\n\n\n\n\nノート\n\n\n\nLinuxでは、パスワードを入力している間、画面には*なども含めて何も表示されない。キーが反応していないように見えるが、入力はされているので、そのまま入力して EnterEnter を押す。\n\n\n\n Windows（WSL）の場合 Linuxの場合\n\n\nWSLでは、Windows側からrootとしてLinuxに入れるため、パスワードなしで再設定できる。\n PowerShellを開き、以下のコマンドでrootとしてWSLに入る。\n\n\npsh\n\nwsl -u root\n\nプロンプトの末尾が#になっていれば、rootで入れている。\nユーザー名も忘れてしまった場合は、以下のコマンドでユーザーの一覧（ホームディレクトリの名前）を確認できる。\n\n\nbash\n\nls /home\n\n以下のコマンドで、パスワードを再設定する。ユーザー名の部分は自分のユーザー名に置き換える。\n\n\nbash\n\npasswd ユーザー名\n\nNew password:で新しいパスワードを入力し、Retype new password:で確認のため再度入力する。passwd: password updated successfullyと出てきたら再設定完了。\nexitでrootのシェルを抜け、wslでふだんのユーザーとして入り直す。以下のコマンドを実行し、新しいパスワードでsudoが使えるか確認する。\n\n\nbash\n\nsudo -v\n\nパスワードを聞かれ、新しいパスワードを入力してエラーが出なければよい。\n\n\n\n\n\n\nヒントUbuntuが複数インストールされている場合\n\n\n\n\n\nwsl -u rootは、既定のディストリビューションに入る。どのディストリビューションが入っているかは、以下のコマンドで確認できる（*が付いているものが既定）。\n\n\npsh\n\nwsl -l -v\n\n既定以外のディストリビューションのパスワードを再設定する場合は、-dで名前を指定してrootで入る。\n\n\npsh\n\nwsl -d Ubuntu -u root\n\n\n\n\n\n\n\nほかに管理者のアカウントがある場合\nsudoを使えるほかのアカウントでログインできるなら、そのアカウントから再設定するのが最も簡単である。サーバーを管理者が管理している場合は、管理者に再設定を依頼する。\n\n\nbash\n\nsudo passwd ユーザー名\n\nNew password:とRetype new password:で新しいパスワードを入力し、passwd: password updated successfullyと出てきたら再設定完了。\n\n\n管理者のアカウントがほかにない場合\nPCの画面とキーボードを直接操作できる場合は、Ubuntuのリカバリーモードを使って再設定する。\n\n\n\n\n\n\n警告注意\n\n\n\nリカバリーモードは、PCの起動時に操作する必要がある。SSHでしか接続できないサーバーでは使えないため、サーバーの管理者に依頼するか、クラウドのサーバーであれば各サービスのコンソール画面から操作する。\n\n\n\nPCを再起動し、Ubuntuが起動する前に ShiftShift（UEFIのPCでは EscEsc）を押し続けて、GRUBのメニューを表示する。\n矢印キーで「Advanced options for Ubuntu」を選び、EnterEnter を押す。\n末尾に「(recovery mode)」と付いた項目を選び、EnterEnter を押す。\n「Recovery Menu」が表示されたら、「root - Drop to root shell prompt」を選び、EnterEnter を押す。「Press Enter for maintenance」と表示されたら、もう一度 EnterEnter を押す。\n\nプロンプトの末尾が#のシェルが開いたら、リカバリーモードではディスクが読み取り専用になっているため、まず書き込めるようにする。\n\n\nbash\n\nmount -o remount,rw /\n\nユーザー名を忘れてしまった場合は、ls /homeで確認できる。以下のコマンドで、パスワードを再設定する。\n\n\nbash\n\npasswd ユーザー名\n\nNew password:とRetype new password:で新しいパスワードを入力し、passwd: password updated successfullyと出てきたら、以下のコマンドで再起動する。\n\n\nbash\n\nreboot\n\n再起動後、新しいパスワードでログインできれば再設定完了。\n\n\n\n\n\n\nヒントうまくいかない場合\n\n\n\n\n\n\n「Drop to root shell prompt」でパスワードを聞かれる：rootにパスワードが設定されている。Ubuntuでは通常rootのパスワードは設定されていないため、自分で設定した場合はそのパスワードを入力する。わからない場合は、この方法では再設定できない。\n起動時にディスクの暗号化のパスフレーズを聞かれる：インストール時にディスクを暗号化している。このパスフレーズはユーザーのパスワードとは別のもので、忘れた場合は再設定できない。\npasswd: Authentication token manipulation errorと出る：ディスクが読み取り専用のままである。mount -o remount,rw /を実行してから、もう一度passwdを実行する。",
+    "crumbs": [
+      "付録",
+      "<span class='chapter-number'>B</span>  <span class='chapter-title'>Linuxのパスワードを忘れてしまった場合</span>"
+    ]
+  },
+  {
+    "objectID": "macincloud.html",
+    "href": "macincloud.html",
+    "title": "付録 C — MacInCloudの接続方法",
+    "section": "",
+    "text": "C.1 接続ファイルのダウンロード\nこの項では、WindowsでのMacinCloudへの接続方法を解説する。\nここから、接続ファイルをダウンロードする。Zip形式でダウンロードされるので、完了したら展開する。",
+    "crumbs": [
+      "付録",
+      "<span class='chapter-number'>C</span>  <span class='chapter-title'>MacInCloudの接続方法</span>"
+    ]
+  },
+  {
+    "objectID": "macincloud.html#接続ファイルのダウンロード",
+    "href": "macincloud.html#接続ファイルのダウンロード",
+    "title": "付録 C — MacInCloudの接続方法",
+    "section": "",
+    "text": "図 C.1: 展開された接続ファイル",
+    "crumbs": [
+      "付録",
+      "<span class='chapter-number'>C</span>  <span class='chapter-title'>MacInCloudの接続方法</span>"
+    ]
+  },
+  {
+    "objectID": "macincloud.html#リモートmacへの接続",
+    "href": "macincloud.html#リモートmacへの接続",
+    "title": "付録 C — MacInCloudの接続方法",
+    "section": "C.2 リモートMacへの接続",
+    "text": "C.2 リモートMacへの接続\nWindowsの場合、接続自体は拡張子が.rdpの「RDPファイル」を開くことで、自動的にWindowsにプリインストールされている「リモートデスクトップ接続」アプリが起動する。そのため、追加のアプリケーションのインストールは不要である。\n開くファイルは基本的にどれでも大丈夫なので、MacinCloud_Full_Screen.rdpを開く。\n\n\n\n\n\n\n警告「4K Connection」のファイルについて\n\n\n\n今回のプランでは4Kに対応していないため、ここから起動してもフルHDの画面しか表示されない。\n\n\n\n\n\n\n\n\nヒントMacでRDPファイルを開く場合\n\n\n\nMacの場合、プリインストールされている「画面共有」アプリではRDPファイルは開けない。そのため、App Storeから「Windows App」をインストールする必要がある。\n\n\n\n図 C.2: App Storeでの「Windows App」\n\n\n\n\n\n\n\n\n\n\n\n図 C.3: RDPファイルを開くときの警告\n\n\n\n\n\n\nRDPファイルを開く場合、図 C.3のように警告画面が表示される。「このデバイスで自分のアカウントでRDPファイルを開くことを理解し、許可します」にチェックをつけ、「OK」をクリックする。\n\n\n\n図 C.4: 不明なリモート接続の警告\n\n\n\n\n\n\n公開元が不明なRDPファイルだと、次に「不明なリモート接続」に関する警告が出る。このドキュメントからコードやコマンドを貼り付ける必要があるため、図 C.4の下部にある「クリップボード」のリソースだけチェックをつけてから、「接続」をクリックする。\n\n\n\n図 C.5: リモートMacのログイン画面\n\n\n\n\n\n\n接続に成功すると、図 C.5のようにログイン画面が出てくるので、メールに記載の情報でログインすると使えるようになる。\n\n\n\n\n\n\n重要接続を終了する場合\n\n\n\nリモート接続を終了する場合、Windows上の「×」で終了してしまうと警告画面が表示され、クラウド上のMacはログインされたままになってしまう（図 C.6）。必ずMac上の左上にある「」を押し、「&lt;アカウント名&gt;をログアウト…」を選択すること（図 C.7）。\n\n\n\n\n\n\n図 C.6: Windowsの「×」で終了したときの警告\n\n\n\n\n\n\n\n\n\n\n\n図 C.7: Macからのログアウト\n\n\n\n\n\n\n\n\n\n\n\n\n第4章へ戻る",
+    "crumbs": [
+      "付録",
+      "<span class='chapter-number'>C</span>  <span class='chapter-title'>MacInCloudの接続方法</span>"
+    ]
+  },
+  {
+    "objectID": "webauthn-env.html",
+    "href": "webauthn-env.html",
+    "title": "付録 D — 環境変数の設定",
+    "section": "",
+    "text": "パスキー（WebAuthn）の検証に使うオリジンとドメインは、以下の環境変数で指定できる。\n\n\n\n\n\n\n\n\n環境変数\n意味\n指定しない場合\n\n\n\n\nWEBAUTHN_ORIGIN\nパスキーのオリジン\nリクエストのOriginヘッダーの値\n\n\nWEBAUTHN_RP_ID\nパスキーのRP ID（ドメイン）\nオリジンのホスト名\n\n\nWEBAUTHN_RP_NAME\nパスキーの表示名\nSakaki Map\n\n\n\niOSアプリはリクエストにOrigin: https://www.sekilab.orgを付けて送るため、通常は指定しなくても動作する。サーバー側で値を固定したい場合は、サービスファイルの[Service]に以下を追加する。Apptainerはサーバー側の環境変数をそのままコンテナに引き継ぐため、Environment=で指定した値がFlaskに渡される。\n\n\nserver:~/.config/systemd/user/sakaki-map.service\n\n[Service]\nEnvironment=WEBAUTHN_ORIGIN=https://www.sekilab.org\nEnvironment=WEBAUTHN_RP_ID=www.sekilab.org",
+    "crumbs": [
+      "付録",
+      "<span class='chapter-number'>D</span>  <span class='chapter-title'>環境変数の設定</span>"
+    ]
+  }
+]

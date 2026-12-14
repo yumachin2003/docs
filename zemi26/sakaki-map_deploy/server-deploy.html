@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.26">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>3&nbsp; サーバーのデプロイ – さかき思い出マップ デプロイマニュアル</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./app-prepare.html" rel="next">
+<link href="./server-apptainer.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-f28835dc6d9b6bf0dccbcc288d53b162.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/kbd/kbd.js"></script>
+<link href="site_libs/quarto-contrib/kbd/kbd.css" rel="stylesheet">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "一致なし",
+    "search-matching-documents-text": "一致した文書",
+    "search-copy-link-title": "検索へのリンクをコピー",
+    "search-hide-matches-text": "追加の検索結果を非表示",
+    "search-more-match-text": "追加の検索結果",
+    "search-more-matches-text": "追加の検索結果",
+    "search-clear-button-title": "消去",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "取消",
+    "search-submit-button-title": "検索",
+    "search-label": "サーチ"
+  }
+}</script>
+<script src="_script.js"></script>
+
+
+<link rel="stylesheet" href="_style.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="サイドバーを切り替える" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./server-docker.html">サーバー編</a></li><li class="breadcrumb-item"><a href="./server-deploy.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">サーバーのデプロイ</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="サイドバーを切り替える" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="サーチ" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">さかき思い出マップ デプロイマニュアル</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="サーチ"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">はじめに</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">サーバー編</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="セクションを切り替え">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./server-docker.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Dockerのセットアップ</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./server-apptainer.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Apptainerのセットアップ</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./server-deploy.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">サーバーのデプロイ</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">アプリ編</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="セクションを切り替え">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./app-prepare.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Xcodeのセットアップ</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./app-build.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">アプリのビルド</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">付録</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="セクションを切り替え">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./wsl.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">WSLのセットアップ</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./linux-pw-reset.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Linuxのパスワードを忘れてしまった場合</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./macincloud.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">MacInCloudの接続方法</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./webauthn-env.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">環境変数の設定</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">目次</h2>
+   
+  <ul>
+  <li><a href="#ディレクトリの作成" id="toc-ディレクトリの作成" class="nav-link active" data-scroll-target="#ディレクトリの作成"><span class="header-section-number">3.1</span> ディレクトリの作成</a></li>
+  <li><a href="#デプロイスクリプトの作成" id="toc-デプロイスクリプトの作成" class="nav-link" data-scroll-target="#デプロイスクリプトの作成"><span class="header-section-number">3.2</span> デプロイスクリプトの作成</a></li>
+  <li><a href="#nginxの設定" id="toc-nginxの設定" class="nav-link" data-scroll-target="#nginxの設定"><span class="header-section-number">3.3</span> nginxの設定</a></li>
+  <li><a href="#サービスの設定" id="toc-サービスの設定" class="nav-link" data-scroll-target="#サービスの設定"><span class="header-section-number">3.4</span> サービスの設定</a></li>
+  <li><a href="#サーバーの起動" id="toc-サーバーの起動" class="nav-link" data-scroll-target="#サーバーの起動"><span class="header-section-number">3.5</span> サーバーの起動</a>
+  <ul class="collapse">
+  <li><a href="#データベース" id="toc-データベース" class="nav-link" data-scroll-target="#データベース"><span class="header-section-number">3.5.1</span> データベース</a></li>
+  <li><a href="#サーバー内からの確認" id="toc-サーバー内からの確認" class="nav-link" data-scroll-target="#サーバー内からの確認"><span class="header-section-number">3.5.2</span> サーバー内からの確認</a></li>
+  <li><a href="#外部からの確認" id="toc-外部からの確認" class="nav-link" data-scroll-target="#外部からの確認"><span class="header-section-number">3.5.3</span> 外部からの確認</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./server-docker.html">サーバー編</a></li><li class="breadcrumb-item"><a href="./server-deploy.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">サーバーのデプロイ</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">サーバーのデプロイ</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="callout callout-style-default callout-tip callout-titled" title="環境変数ファイルについて">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">ヒント</span>環境変数ファイルについて
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Webアプリのデプロイでは、データベースのパスワードやシークレットキーなどの機密情報を、環境変数ファイル（<code>.env</code>）に書いてサーバーに置くことが多い。しかし、さかき思い出マップのバックエンドには機密情報を扱う設定がないため、<strong><code>.env</code>の作成は不要である</strong>。</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 27%">
+<col style="width: 72%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>設定</th>
+<th>さかき思い出マップでの扱い</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>シークレットキー</td>
+<td>JWTやセッションCookieを使用していないため不要</td>
+</tr>
+<tr class="even">
+<td>データベースの接続情報</td>
+<td>SQLiteを使用しており、保存先はコードで<code>instance/sakaki_map.db</code>に固定されている</td>
+</tr>
+<tr class="odd">
+<td>ホスト名・ポート番号</td>
+<td>サービスの設定で起動コマンドに直接指定する</td>
+</tr>
+</tbody>
+</table>
+<p>なお、パスキー（WebAuthn）の設定のみ環境変数で変更できるが、指定しなくても動作する（<a href="webauthn-env.html" class="quarto-xref"><span>付録 D</span></a>）。</p>
+</div>
+</div>
+</div>
+<section id="ディレクトリの作成" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="ディレクトリの作成"><span class="header-section-number">3.1</span> ディレクトリの作成</h2>
+<p>まず、サーバー上にバックエンド用のディレクトリを作成する。</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-filename="bash"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> sakaki-map</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> sakaki-map</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="デプロイスクリプトの作成" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="デプロイスクリプトの作成"><span class="header-section-number">3.2</span> デプロイスクリプトの作成</h2>
+<p>Docker Hubで公開されているイメージ（<a href="https://hub.docker.com/r/yumachin2003/sakaki-map-backend/tags" target="_blank"><code>yumachin2003/sakaki-map-backend</code></a>）をApptainerのイメージ（<code>server.sh</code>）に変換し、サーバーを再起動するまでを1つのスクリプトにまとめる。Nanoというテキストエディタを使うことにより、メモ帳などのテキストエディタを起動できないCLI環境でも直接テキストファイルを作成・編集できる。</p>
+<div id="fig-nano-editor" class="mac-shadow quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-nano-editor-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+図&nbsp;3.1: Nanoエディターでのテキスト編集の様子
+</figcaption>
+<div aria-describedby="fig-nano-editor-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="img/nano_editor.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="図&nbsp;3.1: Nanoエディターでのテキスト編集の様子"><img src="img/nano_editor.png" class="mac-shadow img-fluid figure-img"></a>
+</div>
+</figure>
+</div>
+<p>Nanoエディタで<code>start_server.sh</code>を新規作成する。</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" data-filename="bash"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nano</span> start_server.sh</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>以下の内容を貼り付け、<kbd title="Ctrl" aria-hidden="true">Ctrl</kbd><span class="visually-hidden">Ctrl</span> + <kbd title="O" aria-hidden="true">O</kbd><span class="visually-hidden">O</span> で保存、<kbd title="Ctrl" aria-hidden="true">Ctrl</kbd><span class="visually-hidden">Ctrl</span> + <kbd title="X" aria-hidden="true">X</kbd><span class="visually-hidden">X</span> でNanoエディタを閉じる。</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>server:~/sakaki-map/start_server.sh</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" data-filename="server:~/sakaki-map/start_server.sh"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1"></a><span class="co">#!/bin/bash</span></span>
+<span id="cb3-2"><a href="#cb3-2"></a><span class="co"># 設定: インスタンス名とイメージ名</span></span>
+<span id="cb3-3"><a href="#cb3-3"></a><span class="va">INSTANCE_NAME</span><span class="op">=</span><span class="st">"sakaki-map"</span></span>
+<span id="cb3-4"><a href="#cb3-4"></a><span class="va">IMAGE_NAME</span><span class="op">=</span><span class="st">"server.sif"</span></span>
+<span id="cb3-5"><a href="#cb3-5"></a><span class="va">SERVICE_NAME</span><span class="op">=</span><span class="st">"sakaki-map.service"</span></span>
+<span id="cb3-6"><a href="#cb3-6"></a><span class="va">REPO</span><span class="op">=</span><span class="st">"yumachin2003/sakaki-map-backend"</span></span>
+<span id="cb3-7"><a href="#cb3-7"></a></span>
+<span id="cb3-8"><a href="#cb3-8"></a><span class="co"># 引数の解析</span></span>
+<span id="cb3-9"><a href="#cb3-9"></a><span class="va">SKIP_BUILD</span><span class="op">=</span>false</span>
+<span id="cb3-10"><a href="#cb3-10"></a><span class="cf">for</span> arg <span class="kw">in</span> <span class="st">"</span><span class="va">$@</span><span class="st">"</span><span class="kw">;</span> <span class="cf">do</span></span>
+<span id="cb3-11"><a href="#cb3-11"></a>    <span class="cf">if</span> <span class="bu">[</span> <span class="st">"</span><span class="va">$arg</span><span class="st">"</span> <span class="ot">==</span> <span class="st">"--skip-build"</span> <span class="bu">]</span> <span class="kw">||</span> <span class="bu">[</span> <span class="st">"</span><span class="va">$arg</span><span class="st">"</span> <span class="ot">==</span> <span class="st">"-s"</span> <span class="bu">]</span><span class="kw">;</span> <span class="cf">then</span></span>
+<span id="cb3-12"><a href="#cb3-12"></a>        <span class="va">SKIP_BUILD</span><span class="op">=</span>true</span>
+<span id="cb3-13"><a href="#cb3-13"></a>    <span class="cf">fi</span></span>
+<span id="cb3-14"><a href="#cb3-14"></a><span class="cf">done</span></span>
+<span id="cb3-15"><a href="#cb3-15"></a></span>
+<span id="cb3-16"><a href="#cb3-16"></a><span class="bu">echo</span> <span class="st">"--- 🚀 </span><span class="va">$INSTANCE_NAME</span><span class="st"> のデプロイを開始します ---"</span></span>
+<span id="cb3-17"><a href="#cb3-17"></a></span>
+<span id="cb3-18"><a href="#cb3-18"></a><span class="co"># 0. SIFの準備</span></span>
+<span id="cb3-19"><a href="#cb3-19"></a><span class="bu">cd</span> ~/sakaki-map</span>
+<span id="cb3-20"><a href="#cb3-20"></a></span>
+<span id="cb3-21"><a href="#cb3-21"></a><span class="cf">if</span> <span class="bu">[</span> <span class="st">"</span><span class="va">$SKIP_BUILD</span><span class="st">"</span> <span class="ot">=</span> true <span class="bu">]</span><span class="kw">;</span> <span class="cf">then</span></span>
+<span id="cb3-22"><a href="#cb3-22"></a>    <span class="bu">echo</span> <span class="st">"⏭️  ビルドをスキップします。"</span></span>
+<span id="cb3-23"><a href="#cb3-23"></a>    <span class="cf">if</span> <span class="bu">[</span> <span class="ot">!</span> <span class="ot">-f</span> <span class="st">"</span><span class="va">$IMAGE_NAME</span><span class="st">"</span> <span class="bu">]</span><span class="kw">;</span> <span class="cf">then</span></span>
+<span id="cb3-24"><a href="#cb3-24"></a>        <span class="bu">echo</span> <span class="st">"❌ エラー: </span><span class="va">$IMAGE_NAME</span><span class="st"> が見つかりません。ビルドが必要です。"</span></span>
+<span id="cb3-25"><a href="#cb3-25"></a>        <span class="bu">exit</span> 1</span>
+<span id="cb3-26"><a href="#cb3-26"></a>    <span class="cf">fi</span></span>
+<span id="cb3-27"><a href="#cb3-27"></a><span class="cf">else</span></span>
+<span id="cb3-28"><a href="#cb3-28"></a>    <span class="bu">echo</span> <span class="st">"🔍 Docker Hub から最新のバックエンドタグを取得中..."</span></span>
+<span id="cb3-29"><a href="#cb3-29"></a>    <span class="va">RESPONSE</span><span class="op">=</span><span class="va">$(</span><span class="ex">curl</span> <span class="at">-s</span> <span class="at">-f</span> <span class="st">"https://hub.docker.com/v2/repositories/</span><span class="va">${REPO}</span><span class="st">/tags/?page_size=20"</span><span class="va">)</span></span>
+<span id="cb3-30"><a href="#cb3-30"></a></span>
+<span id="cb3-31"><a href="#cb3-31"></a>    <span class="cf">if</span> <span class="bu">[</span> <span class="va">$?</span> <span class="ot">-ne</span> 0 <span class="bu">]</span> <span class="kw">||</span> <span class="bu">[</span> <span class="ot">-z</span> <span class="st">"</span><span class="va">$RESPONSE</span><span class="st">"</span> <span class="bu">]</span><span class="kw">;</span> <span class="cf">then</span></span>
+<span id="cb3-32"><a href="#cb3-32"></a>        <span class="bu">echo</span> <span class="st">"⚠️  タグの取得に失敗しました。'latest' を使用します。"</span></span>
+<span id="cb3-33"><a href="#cb3-33"></a>        <span class="va">TAG</span><span class="op">=</span><span class="st">"latest"</span></span>
+<span id="cb3-34"><a href="#cb3-34"></a>    <span class="cf">else</span></span>
+<span id="cb3-35"><a href="#cb3-35"></a>        <span class="va">TAG</span><span class="op">=</span><span class="va">$(</span><span class="bu">echo</span> <span class="st">"</span><span class="va">$RESPONSE</span><span class="st">"</span> <span class="kw">|</span> <span class="fu">grep</span> <span class="at">-o</span> <span class="st">'"name": *"[^"]*"'</span> <span class="kw">|</span> <span class="fu">sed</span> <span class="st">'s/"name": *"\([^"]*\)"/\1/'</span> <span class="kw">|</span> <span class="fu">grep</span> <span class="st">"^v"</span> <span class="kw">|</span> <span class="fu">sort</span> <span class="at">-V</span> <span class="at">-r</span> <span class="kw">|</span> <span class="fu">head</span> <span class="at">-n</span> 1<span class="va">)</span></span>
+<span id="cb3-36"><a href="#cb3-36"></a>        <span class="bu">[</span> <span class="ot">-z</span> <span class="st">"</span><span class="va">$TAG</span><span class="st">"</span> <span class="bu">]</span> <span class="kw">&amp;&amp;</span> <span class="va">TAG</span><span class="op">=</span><span class="st">"latest"</span></span>
+<span id="cb3-37"><a href="#cb3-37"></a>    <span class="cf">fi</span></span>
+<span id="cb3-38"><a href="#cb3-38"></a>    <span class="bu">echo</span> <span class="st">"✨ 使用するタグ: </span><span class="va">$TAG</span><span class="st">"</span></span>
+<span id="cb3-39"><a href="#cb3-39"></a></span>
+<span id="cb3-40"><a href="#cb3-40"></a>    <span class="va">DOCKER_IMAGE</span><span class="op">=</span><span class="st">"docker://</span><span class="va">${REPO}</span><span class="st">:</span><span class="va">${TAG}</span><span class="st">"</span></span>
+<span id="cb3-41"><a href="#cb3-41"></a>    <span class="bu">echo</span> <span class="st">"🏗️  Docker イメージを SIF に変換しています (</span><span class="va">$IMAGE_NAME</span><span class="st">)..."</span></span>
+<span id="cb3-42"><a href="#cb3-42"></a>    <span class="cf">if</span> <span class="ot">! </span><span class="ex">apptainer</span> build <span class="at">--force</span> <span class="st">"</span><span class="va">$IMAGE_NAME</span><span class="st">"</span> <span class="st">"</span><span class="va">$DOCKER_IMAGE</span><span class="st">"</span><span class="kw">;</span> <span class="cf">then</span></span>
+<span id="cb3-43"><a href="#cb3-43"></a>        <span class="bu">echo</span> <span class="st">"❌ エラー: SIFの作成に失敗しました。"</span></span>
+<span id="cb3-44"><a href="#cb3-44"></a>        <span class="bu">exit</span> 1</span>
+<span id="cb3-45"><a href="#cb3-45"></a>    <span class="cf">fi</span></span>
+<span id="cb3-46"><a href="#cb3-46"></a><span class="cf">fi</span></span>
+<span id="cb3-47"><a href="#cb3-47"></a></span>
+<span id="cb3-48"><a href="#cb3-48"></a><span class="co"># 1. 必要なディレクトリの準備</span></span>
+<span id="cb3-49"><a href="#cb3-49"></a><span class="fu">mkdir</span> <span class="at">-p</span> logs instance static/uploads</span>
+<span id="cb3-50"><a href="#cb3-50"></a></span>
+<span id="cb3-51"><a href="#cb3-51"></a><span class="co"># 2. Systemd サービスを利用した再起動</span></span>
+<span id="cb3-52"><a href="#cb3-52"></a><span class="bu">echo</span> <span class="st">"🔄 Systemd サービスを再起動しています..."</span></span>
+<span id="cb3-53"><a href="#cb3-53"></a></span>
+<span id="cb3-54"><a href="#cb3-54"></a><span class="ex">systemctl</span> <span class="at">--user</span> daemon-reload</span>
+<span id="cb3-55"><a href="#cb3-55"></a><span class="ex">systemctl</span> <span class="at">--user</span> restart <span class="st">"</span><span class="va">$SERVICE_NAME</span><span class="st">"</span></span>
+<span id="cb3-56"><a href="#cb3-56"></a></span>
+<span id="cb3-57"><a href="#cb3-57"></a><span class="co"># 3. 起動確認</span></span>
+<span id="cb3-58"><a href="#cb3-58"></a><span class="cf">if</span> <span class="bu">[</span> <span class="va">$?</span> <span class="ot">-eq</span> 0 <span class="bu">]</span><span class="kw">;</span> <span class="cf">then</span></span>
+<span id="cb3-59"><a href="#cb3-59"></a>    <span class="bu">echo</span> <span class="st">"--- ✅ デプロイ完了 ---"</span></span>
+<span id="cb3-60"><a href="#cb3-60"></a>    <span class="bu">echo</span> <span class="st">"* </span><span class="dt">\`</span><span class="st">journalctl --user -u sakaki-map.service -f</span><span class="dt">\`</span><span class="st"> でログを確認できます。"</span></span>
+<span id="cb3-61"><a href="#cb3-61"></a><span class="cf">else</span></span>
+<span id="cb3-62"><a href="#cb3-62"></a>    <span class="bu">echo</span> <span class="st">"❌ エラー: サービスの起動に失敗しました。"</span></span>
+<span id="cb3-63"><a href="#cb3-63"></a>    <span class="bu">exit</span> 1</span>
+<span id="cb3-64"><a href="#cb3-64"></a><span class="cf">fi</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>作成したスクリプトに実行権限を付与する。</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" data-filename="bash"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">chmod</span> +x start_server.sh</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="使用するイメージのタグ">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">ノート</span>使用するイメージのタグ
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>イメージには、バージョンを表す<strong>タグ</strong>（<code>v0.5.3</code>など）が付いている。スクリプトはDocker Hubから<code>v</code>で始まるタグのうち最新のものを自動で選ぶため、タグを手で指定する必要はない。タグを取得できなかった場合は<code>latest</code>を使用する。</p>
+<p>スクリプトの実行時に表示される<code>✨ 使用するタグ:</code>の値が、<a href="https://hub.docker.com/r/yumachin2003/sakaki-map-backend/tags" target="_blank">Docker HubのTagsページ</a>に表示されている最新のタグと同じであれば、最新のバージョンがデプロイされている。</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled" title="SIFの作成をスキップする">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">ヒント</span>SIFの作成をスキップする
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>SIFファイルの作成には時間がかかるため、<code>nginx.conf</code>やサービスの設定を変更しただけでイメージを更新しない場合は、<code>-s</code>（<code>--skip-build</code>）オプションを付けると再起動のみを行う。</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" data-filename="bash"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">./start_server.sh</span> <span class="at">-s</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</section>
+<section id="nginxの設定" class="level2" data-number="3.3">
+<h2 data-number="3.3" class="anchored" data-anchor-id="nginxの設定"><span class="header-section-number">3.3</span> nginxの設定</h2>
+<p>コンテナの中では、Webサーバーのnginxと、Flaskのアプリを動かすGunicornが一緒に動作する。サーバーの一番前で動いているApacheから転送されたリクエストをnginxが受け取り、API（<code>/sakaki-map-xc/api/</code>）へのリクエストだけをGunicornに渡す。</p>
+<div id="fig-server-architecture" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-server-architecture-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+図&nbsp;3.2: サーバーの構成
+</figcaption>
+<div aria-describedby="fig-server-architecture-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="img/server_architecture.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="図&nbsp;3.2: サーバーの構成"><img src="img/server_architecture.svg" class="img-fluid figure-img"></a>
+</div>
+</figure>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="クロスチェックで使用するポート番号">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">ノート</span>クロスチェックで使用するポート番号
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>本番のさかき思い出マップは、nginxに5002番、Gunicornに5001番のポートを使用している。しかし、クロスチェックでは本番のシステムと同じサーバーにデプロイするため、同じポート番号のままだと競合して起動できない。そこで、以下のようにポート番号をずらしている。</p>
+<div id="fig-port-allocation" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-port-allocation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+図&nbsp;3.3: 本番のデプロイとクロスチェック時のポート番号
+</figcaption>
+<div aria-describedby="fig-port-allocation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="img/port_allocation.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="図&nbsp;3.3: 本番のデプロイとクロスチェック時のポート番号"><img src="img/port_allocation.svg" class="img-fluid figure-img"></a>
+</div>
+</figure>
+</div>
+<p>また、URLのパスも本番と分けている。本番のアプリは<code>https://www.sekilab.org/sakaki-map/api/</code>に接続するが、クロスチェック用のアプリ（<a href="app-build.html" class="quarto-xref"><span>チャプター 5</span></a>）は<code>https://www.sekilab.org/sakaki-map-xc/api/</code>に接続する。</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th></th>
+<th>本番</th>
+<th>クロスチェック</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>URLのパス</td>
+<td><code>/sakaki-map/</code></td>
+<td><code>/sakaki-map-xc/</code></td>
+</tr>
+<tr class="even">
+<td>nginx</td>
+<td>5002番</td>
+<td>5011番</td>
+</tr>
+<tr class="odd">
+<td>Gunicorn</td>
+<td>5001番</td>
+<td>5012番</td>
+</tr>
+</tbody>
+</table>
+<p>サーバーの443番ポートで待ち受けているApacheは、<code>/sakaki-map-xc/</code>へのリクエストをクロスチェック用の5011番へ転送するように設定済みである。そのため、本書の手順でApacheの設定を変更する必要はない。 <!-- TODO: Apacheの管理者に、/sakaki-map-xc/ をパスを残したまま 127.0.0.1:5011 へ転送する設定になっているか確認する --></p>
+</div>
+</div>
+<p>Nanoエディタで<code>nginx.conf</code>を新規作成する。</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6" data-filename="bash"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nano</span> nginx.conf</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>以下の内容を貼り付けて保存する。</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>server:~/sakaki-map/nginx.conf</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7" data-filename="server:~/sakaki-map/nginx.conf"><pre class="sourceCode numberSource nginx number-lines code-with-copy"><code class="sourceCode nginx"><span id="cb7-1"><a href="#cb7-1"></a><span class="fu">worker_processes</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb7-2"><a href="#cb7-2"></a><span class="fu">pid</span> /tmp/nginx.pid<span class="op">;</span></span>
+<span id="cb7-3"><a href="#cb7-3"></a><span class="fu">error_log</span> /app/logs/nginx_error.log <span class="cn">warn</span><span class="op">;</span></span>
+<span id="cb7-4"><a href="#cb7-4"></a></span>
+<span id="cb7-5"><a href="#cb7-5"></a><span class="kw">events</span> <span class="op">{</span></span>
+<span id="cb7-6"><a href="#cb7-6"></a>    <span class="fu">worker_connections</span> <span class="dv">1024</span><span class="op">;</span></span>
+<span id="cb7-7"><a href="#cb7-7"></a><span class="op">}</span></span>
+<span id="cb7-8"><a href="#cb7-8"></a></span>
+<span id="cb7-9"><a href="#cb7-9"></a><span class="kw">http</span> <span class="op">{</span></span>
+<span id="cb7-10"><a href="#cb7-10"></a>    <span class="fu">include</span>       /etc/nginx/mime.types<span class="op">;</span></span>
+<span id="cb7-11"><a href="#cb7-11"></a>    <span class="fu">default_type</span>  application/octet-stream<span class="op">;</span></span>
+<span id="cb7-12"><a href="#cb7-12"></a></span>
+<span id="cb7-13"><a href="#cb7-13"></a>    <span class="fu">client_body_temp_path</span> /tmp/client_temp<span class="op">;</span></span>
+<span id="cb7-14"><a href="#cb7-14"></a>    <span class="fu">proxy_temp_path</span>       /tmp/proxy_temp<span class="op">;</span></span>
+<span id="cb7-15"><a href="#cb7-15"></a>    <span class="fu">fastcgi_temp_path</span>     /tmp/fastcgi_temp<span class="op">;</span></span>
+<span id="cb7-16"><a href="#cb7-16"></a>    <span class="fu">uwsgi_temp_path</span>       /tmp/uwsgi_temp<span class="op">;</span></span>
+<span id="cb7-17"><a href="#cb7-17"></a>    <span class="fu">scgi_temp_path</span>        /tmp/scgi_temp<span class="op">;</span></span>
+<span id="cb7-18"><a href="#cb7-18"></a></span>
+<span id="cb7-19"><a href="#cb7-19"></a>    <span class="kw">server</span> <span class="op">{</span></span>
+<span id="cb7-20"><a href="#cb7-20"></a>        <span class="fu">listen</span> <span class="dv">5011</span> <span class="cn">default_server</span><span class="op">;</span></span>
+<span id="cb7-21"><a href="#cb7-21"></a></span>
+<span id="cb7-22"><a href="#cb7-22"></a>        <span class="fu">access_log</span> /app/logs/nginx_access.log<span class="op">;</span></span>
+<span id="cb7-23"><a href="#cb7-23"></a>        <span class="fu">error_log</span> /app/logs/nginx_error.log<span class="op">;</span></span>
+<span id="cb7-24"><a href="#cb7-24"></a></span>
+<span id="cb7-25"><a href="#cb7-25"></a>        <span class="co"># APIへのリクエストをGunicorn（5012番）へ転送する</span></span>
+<span id="cb7-26"><a href="#cb7-26"></a>        <span class="co"># Flaskは/sakaki-map/api/で待ち受けているため、パスを書き換えて渡す</span></span>
+<span id="cb7-27"><a href="#cb7-27"></a>        <span class="kw">location</span> /sakaki-map-xc/api/ <span class="op">{</span></span>
+<span id="cb7-28"><a href="#cb7-28"></a>            <span class="fu">proxy_pass</span> http://<span class="dv">127.0.0.1</span>:<span class="dv">5012</span>/sakaki-map/api/<span class="op">;</span></span>
+<span id="cb7-29"><a href="#cb7-29"></a>            <span class="fu">proxy_set_header</span> Host <span class="va">$host</span><span class="op">;</span></span>
+<span id="cb7-30"><a href="#cb7-30"></a>            <span class="fu">proxy_set_header</span> X-Real-IP <span class="va">$remote_addr</span><span class="op">;</span></span>
+<span id="cb7-31"><a href="#cb7-31"></a>            <span class="fu">proxy_set_header</span> X-Forwarded-For <span class="va">$proxy_add_x_forwarded_for</span><span class="op">;</span></span>
+<span id="cb7-32"><a href="#cb7-32"></a>            <span class="fu">proxy_set_header</span> X-Forwarded-Proto https<span class="op">;</span></span>
+<span id="cb7-33"><a href="#cb7-33"></a>        <span class="op">}</span></span>
+<span id="cb7-34"><a href="#cb7-34"></a></span>
+<span id="cb7-35"><a href="#cb7-35"></a>        <span class="co"># API以外のリクエストには404を返す</span></span>
+<span id="cb7-36"><a href="#cb7-36"></a>        <span class="kw">location</span> / <span class="op">{</span></span>
+<span id="cb7-37"><a href="#cb7-37"></a>            <span class="fu">return</span> <span class="dv">404</span><span class="op">;</span></span>
+<span id="cb7-38"><a href="#cb7-38"></a>        <span class="op">}</span></span>
+<span id="cb7-39"><a href="#cb7-39"></a>    <span class="op">}</span></span>
+<span id="cb7-40"><a href="#cb7-40"></a><span class="op">}</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+ノート
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><code>location</code>の<code>/sakaki-map-xc/api/</code>に一致したリクエストは、<code>proxy_pass</code>の最後に書いたパスに置き換えて転送される。たとえば<code>/sakaki-map-xc/api/memories</code>へのリクエストは、Flaskには<code>/sakaki-map/api/memories</code>として届く。これにより、Dockerイメージ（Flaskのコード）を本番と同じまま、URLのパスだけを分けられる。</p>
+<p><code>nginx.conf</code>はSIFファイルの中には含まれず、サービスの設定でコンテナ内の<code>/etc/nginx/nginx.conf</code>に結び付けて読み込ませる。そのため、<code>nginx.conf</code>を変更したときは、SIFファイルを作り直さずに再起動するだけ（<code>./start_server.sh -s</code>）で反映される。</p>
+</div>
+</div>
+</section>
+<section id="サービスの設定" class="level2" data-number="3.4">
+<h2 data-number="3.4" class="anchored" data-anchor-id="サービスの設定"><span class="header-section-number">3.4</span> サービスの設定</h2>
+<p>コンテナをサーバーの起動時に自動で立ち上げ、停止したときにも自動で再起動させるため、systemdのサービスとして登録する。管理者権限がなくても使えるよう、ユーザー単位のサービス（<code>systemctl --user</code>）として作成する。</p>
+<p>ユーザー単位のサービスファイルを置くディレクトリを作成する。</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8" data-filename="bash"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> ~/.config/systemd/user</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Nanoエディタで<code>sakaki-map.service</code>を新規作成する。</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9" data-filename="bash"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nano</span> ~/.config/systemd/user/sakaki-map.service</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>以下の内容を貼り付けて保存する。</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>server:~/.config/systemd/user/sakaki-map.service</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10" data-filename="server:~/.config/systemd/user/sakaki-map.service"><pre class="sourceCode numberSource ini number-lines code-with-copy"><code class="sourceCode ini"><span id="cb10-1"><a href="#cb10-1"></a><span class="kw">[Unit]</span></span>
+<span id="cb10-2"><a href="#cb10-2"></a><span class="dt">Description</span><span class="ot">=</span><span class="st">sakaki-map Apptainer Service (User Mode)</span></span>
+<span id="cb10-3"><a href="#cb10-3"></a><span class="dt">After</span><span class="ot">=</span><span class="st">network.target</span></span>
+<span id="cb10-4"><a href="#cb10-4"></a></span>
+<span id="cb10-5"><a href="#cb10-5"></a><span class="kw">[Service]</span></span>
+<span id="cb10-6"><a href="#cb10-6"></a><span class="dt">WorkingDirectory</span><span class="ot">=</span><span class="st">%h/sakaki-map</span></span>
+<span id="cb10-7"><a href="#cb10-7"></a><span class="dt">ExecStartPre</span><span class="ot">=</span><span class="st">-/usr/bin/apptainer instance stop sakaki-map</span></span>
+<span id="cb10-8"><a href="#cb10-8"></a></span>
+<span id="cb10-9"><a href="#cb10-9"></a><span class="co"># メインコマンド</span></span>
+<span id="cb10-10"><a href="#cb10-10"></a><span class="dt">ExecStart</span><span class="ot">=</span><span class="st">/usr/bin/apptainer exec \</span></span>
+<span id="cb10-11"><a href="#cb10-11"></a><span class="dt">  --bind %h/sakaki-map/nginx.conf:/etc/nginx/nginx.conf:ro \</span></span>
+<span id="cb10-12"><a href="#cb10-12"></a><span class="dt">  --bind %h/sakaki-map/instance:/app/instance \</span></span>
+<span id="cb10-13"><a href="#cb10-13"></a><span class="dt">  --bind %h/sakaki-map/logs:/app/logs \</span></span>
+<span id="cb10-14"><a href="#cb10-14"></a><span class="dt">  %h/sakaki-map/server.sif \</span></span>
+<span id="cb10-15"><a href="#cb10-15"></a><span class="dt">  /bin/bash -c "mkdir -p /tmp/client_temp &amp;&amp; cd /app &amp;&amp; gunicorn --bind 127.0.0.1:5012 --workers 1 'app:app' &amp; sleep 5 &amp;&amp; exec nginx -g 'daemon off;'"</span></span>
+<span id="cb10-16"><a href="#cb10-16"></a></span>
+<span id="cb10-17"><a href="#cb10-17"></a><span class="dt">Restart</span><span class="ot">=</span><span class="st">always</span></span>
+<span id="cb10-18"><a href="#cb10-18"></a><span class="dt">RestartSec</span><span class="ot">=</span><span class="dv">5</span></span>
+<span id="cb10-19"><a href="#cb10-19"></a></span>
+<span id="cb10-20"><a href="#cb10-20"></a><span class="kw">[Install]</span></span>
+<span id="cb10-21"><a href="#cb10-21"></a><span class="dt">WantedBy</span><span class="ot">=</span><span class="st">default.target</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>サービスを有効にして、サーバーの起動時に自動で立ち上がるようにする。</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11" data-filename="bash"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="ex">systemctl</span> <span class="at">--user</span> daemon-reload</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="ex">systemctl</span> <span class="at">--user</span> enable sakaki-map.service</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="callout callout-style-default callout-important callout-titled" title="ログアウト後もサービスを動かし続ける">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">重要</span>ログアウト後もサービスを動かし続ける
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>ユーザー単位のサービスは、通常はそのユーザーがログアウトすると停止する。ログアウト後やサーバーの再起動後も動かし続けるには、以下のコマンドでlingerを有効にしておく。</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12" data-filename="bash"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="ex">loginctl</span> enable-linger <span class="va">$USER</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><code>loginctl show-user $USER --property=Linger</code>で<code>Linger=yes</code>と表示されれば有効になっている。</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled" title="Gunicornのワーカー数">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">ヒント</span>Gunicornのワーカー数
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Gunicornは、<code>--workers</code>で指定した数のプロセスを立ち上げてリクエストを並行して処理する。しかし、さかき思い出マップのバックエンドは、パスキーの登録・ログインの途中で使う一時的なデータ（チャレンジ）をプロセスのメモリ上に保存している。ワーカーを2つ以上にすると、登録・ログインの開始と完了のリクエストが別のプロセスに届いた場合に、チャレンジが見つからず失敗してしまう。</p>
+<p>そのため、<code>--workers</code>は<strong>必ず<code>1</code>のままにする</strong>こと。DockerイメージのDockerfileでは<code>--workers 4</code>が指定されているが、サービスの設定で起動コマンドを指定しているため、こちらの<code>1</code>が使われる。</p>
+</div>
+</div>
+</section>
+<section id="サーバーの起動" class="level2" data-number="3.5">
+<h2 data-number="3.5" class="anchored" data-anchor-id="サーバーの起動"><span class="header-section-number">3.5</span> サーバーの起動</h2>
+<p><a href="#デプロイスクリプトの作成">デプロイスクリプト</a>を実行する。初回はDockerイメージのダウンロードとSIFファイルへの変換が行われるため、数分かかる。</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13" data-filename="bash"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/sakaki-map</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="ex">./start_server.sh</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14" data-code-copy="false"><pre class="sourceCode txt code-with-copy"><code class="sourceCode default"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>--- 🚀 sakaki-map のデプロイを開始します ---</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>🔍 Docker Hub から最新のバックエンドタグを取得中...</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>✨ 使用するタグ: v0.5.3</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>🏗️  Docker イメージを SIF に変換しています (server.sif)...</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>...</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>🔄 Systemd サービスを再起動しています...</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>--- ✅ デプロイ完了 ---</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<p>このように<code>デプロイ完了</code>と表示されたら、サービスの状態を確認する。</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15" data-filename="bash"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="ex">systemctl</span> <span class="at">--user</span> status sakaki-map.service</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><code>Active: active (running)</code>と表示されていれば、コンテナが起動している。</p>
+<div class="callout callout-style-default callout-tip callout-titled" title="うまく起動しない場合">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">ヒント</span>うまく起動しない場合
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>サービスのログは、以下のコマンドで確認できる（<kbd title="Ctrl" aria-hidden="true">Ctrl</kbd><span class="visually-hidden">Ctrl</span> + <kbd title="C" aria-hidden="true">C</kbd><span class="visually-hidden">C</span> で終了）。</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16" data-filename="bash"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="ex">journalctl</span> <span class="at">--user</span> <span class="at">-u</span> sakaki-map.service <span class="at">-f</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>nginxのログは、サーバーの<code>logs</code>フォルダに書き出される。</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17" data-filename="bash"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tail</span> <span class="at">-n</span> 30 ~/sakaki-map/logs/nginx_error.log</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>よくある原因は以下の通りである。</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>表示</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Address already in use</code></td>
+<td>5011番・5012番ポートを、他のアプリやサービスが使用している</td>
+</tr>
+<tr class="even">
+<td><code>mount source ... doesn't exist</code></td>
+<td>結び付ける先のファイル・フォルダ（<code>nginx.conf</code>、<code>instance</code>、<code>logs</code>）がない</td>
+</tr>
+<tr class="odd">
+<td><code>server.sif が見つかりません</code></td>
+<td><code>-s</code>オプションを付けて実行したが、SIFファイルがまだ作られていない</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<section id="データベース" class="level3" data-number="3.5.1">
+<h3 data-number="3.5.1" class="anchored" data-anchor-id="データベース"><span class="header-section-number">3.5.1</span> データベース</h3>
+<p>データベース（SQLite）は、バックエンドの起動時に自動で作成されるため、事前の準備は不要である。</p>
+<p>SIFファイルは読み取り専用のため、コンテナの中にはデータベースを保存できない。そこで、<a href="#サービスの設定">サービスの設定</a>の<code>--bind %h/sakaki-map/instance:/app/instance</code>により、サーバーの<code>instance</code>フォルダを、Flaskがデータベース（<code>sakaki_map.db</code>）を保存するコンテナ内の<code>/app/instance</code>として見せている。これにより、データベースはサーバー側に保存され、コンテナを再起動してもデータが消えない。</p>
+<p><code>instance</code>フォルダは、<a href="#デプロイスクリプトの作成">デプロイスクリプト</a>の<code>mkdir -p logs instance static/uploads</code>で作成される。結び付ける先のフォルダが存在しないとコンテナが起動しないため、このバインドとフォルダの作成はセットで必要である。</p>
+<p>初回の起動後、<code>instance</code>フォルダに<code>sakaki_map.db</code>が作られていることを確認する。</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18" data-filename="bash"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> ~/sakaki-map/instance</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>新しく作成されたデータベースには、アカウントも思い出も登録されていない。すでに動いているサーバーからデータを引き継ぐ場合は、そのサーバーの<code>instance/sakaki_map.db</code>をコピーしてから起動する。</p>
+</section>
+<section id="サーバー内からの確認" class="level3" data-number="3.5.2">
+<h3 data-number="3.5.2" class="anchored" data-anchor-id="サーバー内からの確認"><span class="header-section-number">3.5.2</span> サーバー内からの確認</h3>
+<p>サーバー上で、nginx（5011番）を経由してAPIにアクセスし、思い出の一覧を取得する。</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19" data-filename="bash"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-i</span> http://localhost:5011/sakaki-map-xc/api/memories</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20" data-code-copy="false"><pre class="sourceCode txt code-with-copy"><code class="sourceCode default"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>HTTP/1.1 200 OK</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>Server: nginx/1.26.3</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>Content-Type: application/json</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>...</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>[]</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>200 OK</code>と表示され、JSONが返ってくれば、nginxとGunicorn（Flask）の両方が動作している。データベースを新しく作成した場合は、思い出が登録されていないため<code>[]</code>（空の配列）が返る。</p>
+<p>API以外のパスにアクセスした場合は、<a href="#nginxの設定">nginxの設定</a>の通り<code>404</code>が返る。</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21" data-filename="bash"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-i</span> http://localhost:5011/</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22" data-code-copy="false"><pre class="sourceCode txt code-with-copy"><code class="sourceCode default"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>HTTP/1.1 404 Not Found</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>...</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-tip callout-titled" title="確認がうまくいかない場合">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">ヒント</span>確認がうまくいかない場合
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>結果</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Connection refused</code></td>
+<td>nginxが起動していない。<a href="#サーバーの起動">サーバーの起動</a>のログを確認する</td>
+</tr>
+<tr class="even">
+<td><code>502 Bad Gateway</code></td>
+<td>nginxは動いているが、Gunicorn（5012番）が起動していない</td>
+</tr>
+<tr class="odd">
+<td><code>404 Not Found</code>（APIのパスで）</td>
+<td>URLの<code>/sakaki-map-xc/api/</code>の部分が間違っている</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+<section id="外部からの確認" class="level3" data-number="3.5.3">
+<h3 data-number="3.5.3" class="anchored" data-anchor-id="外部からの確認"><span class="header-section-number">3.5.3</span> 外部からの確認</h3>
+<p>最後に、サーバーの外から、アプリと同じURLでアクセスできるかを確認する。サーバーではなく、<strong>手元のPC</strong>のターミナル（PowerShellやWSL）で以下を実行する。</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>bash</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23" data-filename="bash"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-i</span> https://www.sekilab.org/sakaki-map-xc/api/memories</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24" data-code-copy="false"><pre class="sourceCode txt code-with-copy"><code class="sourceCode default"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>HTTP/1.1 200 OK</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>...</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>Server: nginx/1.26.3</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>...</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>[]</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<p><a href="#サーバー内からの確認">サーバー内からの確認</a>と同じく<code>200 OK</code>とJSONが返れば、Apacheからクロスチェック用のnginx（5011番）までつながっている。データベースを新しく作成した場合は<code>[]</code>（空の配列）が返るため、本番のシステム（<code>/sakaki-map/</code>）ではなく、今回デプロイしたシステムに届いていることも確かめられる。</p>
+<div class="callout callout-style-default callout-tip callout-titled" title="確認がうまくいかない場合">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">ヒント</span>確認がうまくいかない場合
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>レスポンスの<code>Server:</code>の行を見ると、どこで止まっているかがわかる。</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>結果</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>502</code>・<code>503</code>（<code>Server: Apache</code>）</td>
+<td>コンテナが起動していない。<a href="#サーバー内からの確認">サーバー内からの確認</a>を先に行う</td>
+</tr>
+<tr class="even">
+<td><code>404 Not Found</code>（<code>Server: Apache</code>）</td>
+<td>Apacheが<code>/sakaki-map-xc/</code>を転送していない。URLのパスを確認する</td>
+</tr>
+<tr class="odd">
+<td><code>404 Not Found</code>（<code>Server: nginx</code>）</td>
+<td>nginxには届いているが、URLの<code>/api/</code>以降が間違っている</td>
+</tr>
+<tr class="even">
+<td>思い出のデータが返ってくる</td>
+<td>本番のシステムにつながっている。URLが<code>/sakaki-map-xc/</code>になっているか確認する</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "コピーしました");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "コピーしました");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./server-apptainer.html" class="pagination-link" aria-label="Apptainerのセットアップ">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Apptainerのセットアップ</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./app-prepare.html" class="pagination-link" aria-label="Xcodeのセットアップ">
+        <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Xcodeのセットアップ</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+</body></html>
