@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 490" font-family="'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', sans-serif">
+  <defs>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475BFF"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="920" height="490" fill="#ffffff"/>
+
+  <!-- 枠の入れ子で「Mac ⊃ macOS ⊃ …」を表し、矢印はCLIからエンジンへの命令を表す -->
+
+  <!-- ===== 左：CLIだけ ===== -->
+  <rect x="15" y="15" width="430" height="460" rx="14" fill="#f9fafb" stroke="#d1d5db"/>
+  <!-- ターミナルのアイコン -->
+  <rect x="95" y="29" width="28" height="22" rx="4" fill="#374151"/>
+  <path d="M100 35 l5 4 l-5 4" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="108" y1="45" x2="116" y2="45" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+  <text x="131" y="48" font-size="19" font-weight="bold" fill="#111827">CLIだけ（Homebrewなど）</text>
+
+  <!-- Mac ⊃ macOS -->
+  <rect x="30" y="68" width="400" height="312" rx="12" fill="#d1d5db" stroke="#9ca3af"/>
+  <text x="230" y="368" text-anchor="middle" font-size="15" fill="#111827">Mac（ハードウェア）</text>
+  <rect x="45" y="80" width="370" height="262" rx="10" fill="#f3f4f6" stroke="#9ca3af"/>
+  <text x="230" y="331" text-anchor="middle" font-size="15" fill="#111827">macOS</text>
+
+  <!-- CLI -->
+  <rect x="110" y="98" width="240" height="56" rx="8" fill="#ffffff" stroke="#9ca3af" stroke-width="1.5"/>
+  <text x="230" y="122" text-anchor="middle" font-size="15" font-weight="bold" fill="#111827" font-family="Menlo, monospace">docker</text>
+  <text x="230" y="144" text-anchor="middle" font-size="12" fill="#4b5563">CLI（コマンドを受け付ける）</text>
+
+  <!-- CLI → （ないエンジン） -->
+  <line x1="230" y1="156" x2="230" y2="181" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow-red)"/>
+  <text x="240" y="174" font-size="12" fill="#dc2626">命令を送る</text>
+
+  <!-- ないエンジン -->
+  <rect x="60" y="187" width="340" height="118" rx="9" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="230" y="230" text-anchor="middle" font-size="16" font-weight="bold" fill="#dc2626">✗ Linuxエンジンがない</text>
+  <text x="230" y="258" text-anchor="middle" font-size="12.5" fill="#7f1d1d">macOSはLinuxではないので、</text>
+  <text x="230" y="278" text-anchor="middle" font-size="12.5" fill="#7f1d1d">Docker Engineをそのまま動かせない</text>
+
+  <!-- 結果 -->
+  <text x="40" y="412" font-size="14" fill="#dc2626">✗ 命令を受け取る相手がいないので、エラーになる</text>
+  <rect x="40" y="425" width="380" height="30" rx="6" fill="#1f2937"/>
+  <text x="52" y="445" font-size="12" fill="#fca5a5" font-family="Menlo, monospace">Cannot connect to the Docker daemon ...</text>
+
+  <!-- ===== 右：Docker Desktop ===== -->
+  <rect x="475" y="15" width="430" height="460" rx="14" fill="#F5F6FF" stroke="#B4BCFF"/>
+  <!-- Dockerのロゴ（docker.com の docker-mark-ether.svg） -->
+  <path transform="translate(592 29) scale(0.0292)" fill="#475BFF" d="m1077.76 0c-75.81 0-137.27 61.46-137.27 137.27-.01-75.81-61.47-137.27-137.28-137.27h-173.98v110.51c0 84.77 68.72 153.49 153.49 153.49h86.97v82.26h-84.37c-131.59 0-238.28-106.66-238.28-238.25v-108.01h-323.58c-123.42 0-223.46 100.03-223.46 223.43v307.8c0 123.4 100.04 223.43 223.46 223.43h561.87c123.42 0 223.46-100.03 223.46-223.43v-267.23h89.46c84.77 0 153.49-68.72 153.49-153.49v-110.51z"/>
+  <text x="634" y="48" font-size="19" font-weight="bold" fill="#111827">Docker Desktop</text>
+
+  <!-- Mac ⊃ macOS -->
+  <rect x="490" y="68" width="400" height="312" rx="12" fill="#d1d5db" stroke="#9ca3af"/>
+  <text x="690" y="368" text-anchor="middle" font-size="15" fill="#111827">Mac（ハードウェア）</text>
+  <rect x="505" y="80" width="370" height="262" rx="10" fill="#f3f4f6" stroke="#9ca3af"/>
+  <text x="690" y="331" text-anchor="middle" font-size="15" fill="#111827">macOS</text>
+
+  <!-- CLI -->
+  <rect x="570" y="98" width="240" height="56" rx="8" fill="#ffffff" stroke="#9ca3af" stroke-width="1.5"/>
+  <text x="690" y="122" text-anchor="middle" font-size="15" font-weight="bold" fill="#111827" font-family="Menlo, monospace">docker</text>
+  <text x="690" y="144" text-anchor="middle" font-size="12" fill="#4b5563">CLI（コマンドを受け付ける）</text>
+
+  <!-- CLI → エンジン -->
+  <line x1="690" y1="156" x2="690" y2="181" stroke="#475BFF" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+  <text x="700" y="174" font-size="12" fill="#3341CC">命令を送る</text>
+
+  <!-- Linux仮想マシン ⊃ Docker Engine ⊃ コンテナ -->
+  <rect x="520" y="187" width="340" height="118" rx="9" fill="#E3E6FF" stroke="#475BFF" stroke-width="1.5"/>
+  <text x="690" y="206" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#3341CC">Linux仮想マシン（Docker Desktopが用意）</text>
+  <rect x="535" y="214" width="310" height="80" rx="7" fill="#ffffff" stroke="#475BFF"/>
+  <text x="690" y="234" text-anchor="middle" font-size="14" font-weight="bold" fill="#475BFF">Docker Engine</text>
+  <rect x="555" y="244" width="125" height="38" rx="6" fill="#E8EAFF" stroke="#475BFF" stroke-dasharray="5 3"/>
+  <text x="617" y="268" text-anchor="middle" font-size="13" fill="#111827">コンテナ</text>
+  <rect x="700" y="244" width="125" height="38" rx="6" fill="#E8EAFF" stroke="#475BFF" stroke-dasharray="5 3"/>
+  <text x="762" y="268" text-anchor="middle" font-size="13" fill="#111827">コンテナ</text>
+
+  <!-- 結果 -->
+  <text x="500" y="412" font-size="14" fill="#15803d">✓ Docker DesktopがLinuxの仮想マシンを用意し、</text>
+  <text x="518" y="434" font-size="14" fill="#15803d">その中でDocker Engineが動く</text>
+  <text x="500" y="458" font-size="14" fill="#15803d">✓ CLIの命令がエンジンに届き、コンテナが動く</text>
+</svg>
