@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>付録 A — Xcode でビルドする – {{&lt; var app_name &gt;}} ユーザーマニュアル</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./faq.html" rel="next">
+<link href="./add.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-c8c551e6f3193d712569b0b3e87f3232.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/kbd/kbd.js"></script>
+<link href="site_libs/quarto-contrib/kbd/kbd.css" rel="stylesheet">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "一致なし",
+    "search-matching-documents-text": "一致した文書",
+    "search-copy-link-title": "検索へのリンクをコピー",
+    "search-hide-matches-text": "追加の検索結果を非表示",
+    "search-more-match-text": "追加の検索結果",
+    "search-more-matches-text": "追加の検索結果",
+    "search-clear-button-title": "消去",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "取消",
+    "search-submit-button-title": "検索",
+    "search-label": "サーチ"
+  }
+}</script>
+<script src="_script.js"></script>
+
+
+<link rel="stylesheet" href="_style.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">メインコンテンツにスキップ</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="ツールバー">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="サイドバーを切り替える" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="パンくずリスト"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./build.html">付録</a></li><li class="breadcrumb-item"><a href="./build.html"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Xcode でビルドする</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="サーチ" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="ウェブサイト">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">さかき思い出マップ ユーザーマニュアル</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="サーチ"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">はじめに</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">はじめて使うとき</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./install.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">インストールと起動</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./screen.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">画面の見方</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">アカウント</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./register.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">アカウントを作る</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./login.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">ログインする</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./account.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">アカウントの管理</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">思い出を見る</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./map.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">マップを使う</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./list.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">思い出の一覧</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./detail.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">思い出の詳細</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./add.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">思い出を追加する</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">付録</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./build.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Xcode でビルドする</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./faq.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">よくある質問・困ったとき</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">用語集</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./history.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">更新履歴</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">目次</h2>
+   
+  <ul>
+  <li><a href="#xcode-のセットアップ" id="toc-xcode-のセットアップ" class="nav-link active" data-scroll-target="#xcode-のセットアップ"><span class="header-section-number">A.1</span> Xcode のセットアップ</a>
+  <ul class="collapse">
+  <li><a href="#xcode-のインストール" id="toc-xcode-のインストール" class="nav-link" data-scroll-target="#xcode-のインストール">Xcode のインストール</a></li>
+  <li><a href="#xcode-の初回起動" id="toc-xcode-の初回起動" class="nav-link" data-scroll-target="#xcode-の初回起動">Xcode の初回起動</a></li>
+  </ul></li>
+  <li><a href="#sec-build-clone" id="toc-sec-build-clone" class="nav-link" data-scroll-target="#sec-build-clone"><span class="header-section-number">A.2</span> ソースコードを入手する</a></li>
+  <li><a href="#スキームを選ぶ" id="toc-スキームを選ぶ" class="nav-link" data-scroll-target="#スキームを選ぶ"><span class="header-section-number">A.3</span> スキームを選ぶ</a></li>
+  <li><a href="#実行先を選ぶ" id="toc-実行先を選ぶ" class="nav-link" data-scroll-target="#実行先を選ぶ"><span class="header-section-number">A.4</span> 実行先を選ぶ</a></li>
+  <li><a href="#ビルドして起動する" id="toc-ビルドして起動する" class="nav-link" data-scroll-target="#ビルドして起動する"><span class="header-section-number">A.5</span> ビルドして起動する</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="パンくずリスト"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./build.html">付録</a></li><li class="breadcrumb-item"><a href="./build.html"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Xcode でビルドする</span></a></li></ol></nav>
+<div class="quarto-title">
+<div class="quarto-title-block"><div><h1 class="title"><span id="sec-build" class="quarto-section-identifier">付録 A — Xcode でビルドする</span></h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> コード</button></div></div>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>「さかき思い出マップ」は、通常は App Store から入手する（<a href="./install.html">「インストールと起動」の章</a>を参照）。この付録では、App Store を使わずに、Mac の <img src="images/xcode-icon.webp" style="vertical-align: top;;height:1.5em">Xcode でソースコードからアプリをビルドし、iPhone のシミュレーターで動かす手順を説明する。ただし、シミュレーターではアカウントの登録・ログインができないため、確認できるのは最初の画面までである。</p>
+<p>ビルドには、macOS と Xcode 26 以降が必要である。</p>
+<section id="xcode-のセットアップ" class="level2" data-number="A.1">
+<h2 data-number="A.1" class="anchored" data-anchor-id="xcode-のセットアップ"><span class="header-section-number">A.1</span> Xcode のセットアップ</h2>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">ヒント</span>すでに Xcode が入っている場合
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><img src="images/mac-terminal.png" style="vertical-align: top;;height:1.5em">ターミナルを開き<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>、次のコマンドで Xcode のバージョンが 26 以降であること、実行先に iOS 26 のシミュレーターがあることを確認する。満たしていれば、この節は飛ばして<a href="#sec-build-clone">次の節</a>へ進んでよい。</p>
+<div class="grid">
+<div class="g-col-6">
+<p><strong>Xcode の確認</strong></p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>zsh</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-filename="zsh"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">xcodebuild</span> <span class="at">-version</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+<div class="g-col-6">
+<p><strong>シミュレーターの確認</strong></p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>zsh</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" data-filename="zsh"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">xcrun</span> simctl list runtimes</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<section id="xcode-のインストール" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="xcode-のインストール">Xcode のインストール</h3>
+<p>Xcode のインストールには、2 つの方法がある。</p>
+<p><span class="caption-text">▼ タブのタイトルをクリックして内容を切り替え</span></p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">App Store から</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Apple Developer サイトから</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<p>Xcode の最新版は、ほかのアプリと同じように <img src="images/app-store.png" style="vertical-align: top;;height:1.5em">App Store からインストールできる。</p>
+<p><a href="https://apps.apple.com/jp/app/xcode/id497799835" target="_blank" style="font-size: 90%;">Xcode - App Store</a></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<figcaption>App Store での Xcode</figcaption>
+<p><a href="images/xcode-appstore.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="App Store での Xcode"><img src="images/xcode-appstore.png" class="mac-shadow img-fluid figure-img" alt="App Store での Xcode"></a></p>
+</figure>
+</div>
+<p>ただし、App Store 版の Xcode は Apple シリコン版しか配信されていない。Intel プロセッサの Mac では、次の「Apple Developer サイトから」の方法でインストールする。</p>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<p><a href="https://developer.apple.com/download/applications/" target="_blank">Apple Developer サイト</a>では、Apple シリコン版だけでなく、Intel プロセッサの Mac でも動くユニバーサル版もダウンロードできる。</p>
+<div id="fig-build-xcode-web" class="mac-shadow quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-build-xcode-web-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+図&nbsp;A.1: Apple Developer サイトでの Xcode のダウンロード
+</figcaption>
+<div aria-describedby="fig-build-xcode-web-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="images/xcode-web.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="図&nbsp;A.1: Apple Developer サイトでの Xcode のダウンロード"><img src="images/xcode-web.png" class="mac-shadow img-fluid figure-img"></a>
+</div>
+</figure>
+</div>
+<p><a href="#fig-build-xcode-web" class="quarto-xref">図&nbsp;<span>A.1</span></a>の赤枠の「<span style="color: #0066CC;">Xcode 26.6 Universal &gt;</span>」の部分をクリックすると、<code>Xcode_26.6_Universal.xip</code> というファイルがダウンロードされる。</p>
+<p>ダウンロードしたファイルを開いて展開する<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a>と、<code>Xcode.app</code> が生成される。</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<figcaption>展開後の <code>Xcode.app</code></figcaption>
+<p><a href="images/xcode-web-unzipped.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="展開後の Xcode.app"><img src="images/xcode-web-unzipped.png" class="mac-shadow img-fluid figure-img" alt="展開後の Xcode.app"></a></p>
+</figure>
+</div>
+<p>この <code>Xcode.app</code> をアプリケーションフォルダ（<code>/Applications</code>）に移動すると、インストールが完了する。</p>
+</div>
+</div>
+</div>
+</section>
+<section id="xcode-の初回起動" class="level3 unnumbered">
+<h3 class="unnumbered anchored" data-anchor-id="xcode-の初回起動">Xcode の初回起動</h3>
+<p><code>Xcode.app</code> を開くと、最初に Xcode の利用に関する「<a href="https://www.apple.com/legal/sla/docs/xcode.pdf" target="_blank">Xcode and Apple SDKs Agreement</a>」のライセンス契約内容が表示されるので、「Agree」を押して同意する。</p>
+<p>次に、コンポーネントのインストール画面が表示される。macOS は最初から含まれているので、iOS にチェックをつけて「Install」を押す。ほかは任意である。</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<figcaption>コンポーネントの選択</figcaption>
+<p><a href="images/xcode-select-components.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="コンポーネントの選択"><img src="images/xcode-select-components.png" class="mac-shadow img-fluid figure-img" style="border-radius: 25px;;width:70.0%" alt="コンポーネントの選択"></a></p>
+</figure>
+</div>
+<p>インストールの許可画面が表示されるので、Touch ID などで管理者として認証する（<a href="#fig-build-xcode-touchid" class="quarto-xref">図&nbsp;<span>A.2</span></a>）と、コンポーネントのインストールが始まる（<a href="#fig-build-xcode-installing" class="quarto-xref">図&nbsp;<span>A.3</span></a>）。</p>
+<div class="quarto-layout-panel" data-layout="[5,7]">
+<div class="quarto-layout-row quarto-layout-valign-center">
+<div class="quarto-layout-cell" style="flex-basis: 41.7%;justify-content: flex-start;">
+<div id="fig-build-xcode-touchid" class="mac-shadow quarto-float quarto-figure quarto-figure-center anchored" data-group="xcode-components">
+<figure class="quarto-float quarto-float-fig figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-build-xcode-touchid-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+図&nbsp;A.2: Touch ID による管理者認証
+</figcaption>
+<div aria-describedby="fig-build-xcode-touchid-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="images/xcode-touchid.png" class="lightbox" data-gallery="xcode-components" title="図&nbsp;A.2: Touch ID による管理者認証"><img src="images/xcode-touchid.png" class="mac-shadow img-fluid figure-img"></a>
+</div>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 58.3%;justify-content: flex-start;">
+<div id="fig-build-xcode-installing" class="mac-shadow quarto-float quarto-figure quarto-figure-center anchored" data-group="xcode-components" style="border-radius: 25px;">
+<figure class="quarto-float quarto-float-fig figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-build-xcode-installing-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+図&nbsp;A.3: コンポーネントのインストール
+</figcaption>
+<div aria-describedby="fig-build-xcode-installing-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="images/xcode-installing-components.png" class="lightbox" data-gallery="xcode-components" title="図&nbsp;A.3: コンポーネントのインストール"><img src="images/xcode-installing-components.png" class="mac-shadow img-fluid figure-img" style="border-radius: 25px;"></a>
+</div>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<p>コンポーネントのインストールが終わり、<a href="#fig-build-xcode-welcome" class="quarto-xref">図&nbsp;<span>A.4</span></a>のようなスタート画面が表示されれば、Xcode のセットアップは完了である。</p>
+<div id="fig-build-xcode-welcome" class="mac-shadow quarto-float quarto-figure quarto-figure-center anchored" style="border-radius: 20px;">
+<figure class="quarto-float quarto-float-fig figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-build-xcode-welcome-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+図&nbsp;A.4: Xcode のスタート画面
+</figcaption>
+<div aria-describedby="fig-build-xcode-welcome-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="images/xcode-welcome.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="図&nbsp;A.4: Xcode のスタート画面"><img src="images/xcode-welcome.png" class="mac-shadow img-fluid figure-img" style="border-radius: 20px;"></a>
+</div>
+</figure>
+</div>
+</section>
+</section>
+<section id="sec-build-clone" class="level2" data-number="A.2">
+<h2 data-number="A.2" class="anchored" data-anchor-id="sec-build-clone"><span class="header-section-number">A.2</span> ソースコードを入手する</h2>
+<p>アプリのソースコードは、GitHub<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a>で公開している。Xcode を使って、これを Mac にクローン<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a>する。</p>
+<ol type="1">
+<li><p>Xcode を起動する。<a href="#fig-build-xcode-welcome-clone" class="quarto-xref">図&nbsp;<span>A.5</span></a>のようなウェルカムウィンドウが表示されるので、「Clone Git Repository…」を選ぶ。</p>
+<div id="fig-build-xcode-welcome-clone" class="mac-shadow quarto-float quarto-figure quarto-figure-center anchored" style="border-radius: 22px;">
+<figure class="quarto-float quarto-float-fig figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-fig" id="fig-build-xcode-welcome-clone-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+図&nbsp;A.5: Xcode のウェルカムウィンドウ
+</figcaption>
+<div aria-describedby="fig-build-xcode-welcome-clone-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="images/xcode-welcome-clone.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="図&nbsp;A.5: Xcode のウェルカムウィンドウ"><img src="images/xcode-welcome-clone.png" class="mac-shadow img-fluid figure-img" style="border-radius: 22px;"></a>
+</div>
+</figure>
+</div></li>
+<li><p>次の URL をコピーして入力欄に貼り付け、ウィンドウ右下の「Clone」を押す。</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode txt code-overflow-wrap code-with-copy"><code class="sourceCode default"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>https://github.com/yumachin2003/sakaki-map-ios</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<figcaption>リポジトリの URL の入力</figcaption>
+<p><a href="images/xcode-clone-url.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="リポジトリの URL の入力"><img src="images/xcode-clone-url.png" class="mac-shadow img-fluid figure-img" style="border-radius: 26px;" alt="リポジトリの URL の入力"></a></p>
+</figure>
+</div></li>
+<li><p>確認（Verifying）が終わると保存先を聞かれるので、保存する場所を選ぶ。</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<figcaption>プロジェクトの保存先の選択</figcaption>
+<p><a href="images/xcode-clone-directory.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10" title="プロジェクトの保存先の選択"><img src="images/xcode-clone-directory.png" class="mac-shadow img-fluid figure-img" style="border-radius: 26px;" alt="プロジェクトの保存先の選択"></a></p>
+</figure>
+</div></li>
+<li><p>クローン（Cloning）が終わると、プロジェクトが自動的に開く。</p></li>
+</ol>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+ヒント
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>一度開いたプロジェクトは、ウェルカムウィンドウの右側に履歴として残る。次からは、ここからプロジェクトを開ける。</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<figcaption>ウェルカムウィンドウに残るプロジェクトの履歴</figcaption>
+<p><a href="images/xcode-welcome-history.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11" title="ウェルカムウィンドウに残るプロジェクトの履歴"><img src="images/xcode-welcome-history.png" class="mac-shadow img-fluid figure-img" style="border-radius: 22px;" alt="ウェルカムウィンドウに残るプロジェクトの履歴"></a></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="スキームを選ぶ" class="level2" data-number="A.3">
+<h2 data-number="A.3" class="anchored" data-anchor-id="スキームを選ぶ"><span class="header-section-number">A.3</span> スキームを選ぶ</h2>
+<p>Xcode のツールバーで、スキーム（Scheme）が <code>sakaki-map-ios</code> になっていることを確認する。別のスキームになっているときは、スキームの名前を押して、一覧から <code>sakaki-map-ios</code> を選ぶ。</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<figcaption>スキームの選択</figcaption>
+<p><a href="images/xcode-select-scheme.png" class="lightbox" data-gallery="quarto-lightbox-gallery-12" title="スキームの選択"><img src="images/xcode-select-scheme.png" class="mac-shadow img-fluid figure-img" style="border-radius: 21px;" alt="スキームの選択"></a></p>
+</figure>
+</div>
+</section>
+<section id="実行先を選ぶ" class="level2" data-number="A.4">
+<h2 data-number="A.4" class="anchored" data-anchor-id="実行先を選ぶ"><span class="header-section-number">A.4</span> 実行先を選ぶ</h2>
+<p>スキームの右にある実行先（Run Destination）を押し、「iOS Simulators」の中から <strong>iPhone のシミュレーター（例：iPhone 17 Pro）</strong> を選ぶ。アプリは iOS 26.0 以降で動くため、<strong>iOS 26.0 以降</strong>のシミュレーターを選ぶ。</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<figcaption>実行先の選択</figcaption>
+<p><a href="images/xcode-select-destination.png" class="lightbox" data-gallery="quarto-lightbox-gallery-13" title="実行先の選択"><img src="images/xcode-select-destination.png" class="img-fluid figure-img" alt="実行先の選択"></a></p>
+</figure>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">警告</span>注意
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>「Any iOS Simulator Device」は、ビルドだけを行うための実行先である。これを選んだままだと、ビルドはできてもシミュレーターでアプリを起動できない。</p>
+</div>
+</div>
+<p>表示されるシミュレーターの機種は、Mac にインストールされているものによって異なる。iOS 26.0 以降であれば、どの機種を選んでもよい。</p>
+</section>
+<section id="ビルドして起動する" class="level2" data-number="A.5">
+<h2 data-number="A.5" class="anchored" data-anchor-id="ビルドして起動する"><span class="header-section-number">A.5</span> ビルドして起動する</h2>
+<p>Xcode で <kbd title="⌘" aria-hidden="true">⌘</kbd><span class="visually-hidden">⌘</span> + <kbd title="R" aria-hidden="true">R</kbd><span class="visually-hidden">R</span> を押すと、ビルドが始まる。ビルドが終わると、選んだシミュレーターが「<img src="images/xcode-simulator.png" style="vertical-align: top;;height:1.5em">Simulator」アプリとして起動し、画面に iPhone が表示される。ビルドしたアプリは自動的に起動する。</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<figcaption>Xcode と Simulator を開いた状態</figcaption>
+<p><a href="images/xcode-and-simulator.png" class="lightbox" data-gallery="quarto-lightbox-gallery-14" title="Xcode と Simulator を開いた状態"><img src="images/xcode-and-simulator.png" class="mac-mockup img-fluid figure-img" alt="Xcode と Simulator を開いた状態"></a></p>
+</figure>
+</div>
+<p>ビルドの進み具合は、ツールバーの中央に表示される。初回はビルドに加えてシミュレーターの起動にも時間がかかるため、アプリが開くまで数分かかることがある。2 回目以降は、変更した部分だけをビルドするため速くなる。</p>
+<p>アプリが起動したあとの使い方は、iPhone で使う場合と同じである（<a href="./install.html">「インストールと起動」の章</a>の「はじめて起動する」を参照）。</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+重要
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>シミュレーターでは、パスキーを使ったアカウントの登録・ログインができない。そのため、シミュレーターで確認できるのは、最初の画面（アカウントを作る画面）までである。地図の画面などを使うには、App Store から入手したアプリを iPhone で使う。</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">ヒント</span>アプリを止める・もう一度起動する
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>アプリを止めるときは、<kbd title="⌘" aria-hidden="true">⌘</kbd><span class="visually-hidden">⌘</span> + <kbd title="." aria-hidden="true">.</kbd><span class="visually-hidden">.</span> を押す。止めたあとも、シミュレーターのホーム画面からアプリを開けば、そのまま使える。</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">警告</span>ビルドに失敗した場合
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>ビルドに失敗すると、ツールバーに <i class="bi bi-x-circle-fill" style="color: #DF0011"></i> が表示される。これを押すと、左側のナビゲーターにエラーの一覧が表示される。まずは、スキームが <code>sakaki-map-ios</code> になっているか、実行先が iOS 26.0 以降のシミュレーターになっているかを確認する。</p>
+</div>
+</div>
+
+
+<!-- -->
+
+</section>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p><kbd title="⌘" aria-hidden="true">⌘</kbd><span class="visually-hidden">⌘</span> + <kbd title="SPACE" aria-hidden="true">SPACE</kbd><span class="visually-hidden">SPACE</span>で「 <i class="bi bi-search"></i> Spotlight 検索」が出てくるので、そこから「ターミナル」と検索する。<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>認証情報の確認と高圧縮率により、展開が完了するまで 5〜10 分程度かかる。<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p><strong>GitHub</strong> とは、<strong>Git</strong> というソースコード履歴管理ツールで管理されたコードをクラウド上に置き、共有や共同編集をするためのサービス。<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>Git における<strong>クローン</strong>とは、クラウド上のリポジトリから最新の状態をコピーすること。<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "コピーしました");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "コピーしました");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+    const viewSource = window.document.getElementById('quarto-view-source') ||
+                       window.document.getElementById('quarto-code-tools-source');
+    if (viewSource) {
+      const sourceUrl = viewSource.getAttribute("data-quarto-source-url");
+      viewSource.addEventListener("click", function(e) {
+        if (sourceUrl) {
+          // rstudio viewer pane
+          if (/\bcapabilities=\b/.test(window.location)) {
+            window.open(sourceUrl);
+          } else {
+            window.location.href = sourceUrl;
+          }
+        } else {
+          const modal = new bootstrap.Modal(document.getElementById('quarto-embedded-source-code-modal'));
+          modal.show();
+        }
+        return false;
+      });
+    }
+    function toggleCodeHandler(show) {
+      return function(e) {
+        const cellDetails = window.document.querySelectorAll(".cell details.code-fold");
+        for (let i=0; i<cellDetails.length; i++) {
+          const details = cellDetails[i];
+          if (show) {
+            details.open = true;
+          } else {
+            details.removeAttribute("open");
+          }
+        }
+        const cellCodeDivs = window.document.querySelectorAll(".cell div.sourceCode.cell-code");
+        const fromCls = show ? "hidden" : "unhidden";
+        const toCls = show ? "unhidden" : "hidden";
+        for (let i=0; i<cellCodeDivs.length; i++) {
+          const codeDiv = cellCodeDivs[i];
+          if (codeDiv.classList.contains(fromCls)) {
+            codeDiv.classList.remove(fromCls);
+            codeDiv.classList.add(toCls);
+          } 
+        }
+        return false;
+      }
+    }
+    const hideAllCode = window.document.getElementById("quarto-hide-all-code");
+    if (hideAllCode) {
+      hideAllCode.addEventListener("click", toggleCodeHandler(false));
+    }
+    const showAllCode = window.document.getElementById("quarto-show-all-code");
+    if (showAllCode) {
+      showAllCode.addEventListener("click", toggleCodeHandler(true));
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"スクロール可能なコード","output":"スクロール可能な出力"};
+  </script>
+<nav class="page-navigation" aria-label="ページ">
+  <div class="nav-page nav-page-previous">
+      <a href="./add.html" class="pagination-link" aria-label="思い出を追加する">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">思い出を追加する</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./faq.html" class="pagination-link" aria-label="よくある質問・困ったとき">
+        <span class="nav-page-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">よくある質問・困ったとき</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">ソースコード</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu"># Xcode でビルドする {#sec-build}</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>「{{&lt; var app_name &gt;}}」は、通常は App Store から入手する（<span class="co">[</span><span class="ot">「インストールと起動」の章</span><span class="co">](install.qmd)</span>を参照）。この付録では、App Store を使わずに、Mac の <span class="al">![](images/xcode-icon.webp)</span>{height=1.5em style="vertical-align: top;"}Xcode でソースコードからアプリをビルドし、iPhone のシミュレーターで動かす手順を説明する。ただし、シミュレーターではアカウントの登録・ログインができないため、確認できるのは最初の画面までである。</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>ビルドには、macOS と Xcode 26 以降が必要である。</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="fu">## Xcode のセットアップ</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip title="すでに Xcode が入っている場合"}</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="al">![](images/mac-terminal.png)</span>{height="1.5em" style="vertical-align: top;"}ターミナルを開き^<span class="co">[</span><span class="ot">{{&lt; kbd cf5733e5-0370-4aae-8689-61bad1dd9ec0&amp;#x2318; &gt;}} + {{&lt; kbd SPACE &gt;}}で「 &lt;i class="bi bi-search"&gt;&lt;/i&gt; Spotlight 検索」が出てくるので、そこから「ターミナル」と検索する。</span><span class="co">]</span>、次のコマンドで Xcode のバージョンが 26 以降であること、実行先に iOS 26 のシミュレーターがあることを確認する。満たしていれば、この節は飛ばして<span class="co">[</span><span class="ot">次の節</span><span class="co">](#sec-build-clone)</span>へ進んでよい。</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>::::{.grid}</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>:::{.g-col-6}</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>**Xcode の確認**</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="in">```{.sh filename="zsh"}</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a><span class="ex">xcodebuild</span> <span class="at">-version</span></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>:::{.g-col-6}</span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>**シミュレーターの確認**</span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a><span class="in">```{.sh filename="zsh"}</span></span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a><span class="ex">xcrun</span> simctl list runtimes</span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>::::</span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a><span class="fu">### Xcode のインストール {.unnumbered}</span></span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a>Xcode のインストールには、2 つの方法がある。</span>
+<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">▼ タブのタイトルをクリックして内容を切り替え</span><span class="co">]</span>{.caption-text}</span>
+<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a>:::{.panel-tabset}</span>
+<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a><span class="fu">#### App Store から</span></span>
+<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a>Xcode の最新版は、ほかのアプリと同じように <span class="al">![](images/app-store.png)</span>{height=1.5em style="vertical-align: top;"}App Store からインストールできる。</span>
+<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Xcode - App Store</span><span class="co">](https://apps.apple.com/jp/app/xcode/id497799835)</span>{target="_blank" style="font-size: 90%;"}</span>
+<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a><span class="al">![App Store での Xcode](images/xcode-appstore.png)</span>{.mac-shadow}</span>
+<span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a>ただし、App Store 版の Xcode は Apple シリコン版しか配信されていない。Intel プロセッサの Mac では、次の「Apple Developer サイトから」の方法でインストールする。</span>
+<span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Apple Developer サイトから</span></span>
+<span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Apple Developer サイト</span><span class="co">](https://developer.apple.com/download/applications/)</span>{target="_blank"}では、Apple シリコン版だけでなく、Intel プロセッサの Mac でも動くユニバーサル版もダウンロードできる。</span>
+<span id="cb4-46"><a href="#cb4-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-47"><a href="#cb4-47" aria-hidden="true" tabindex="-1"></a><span class="al">![Apple Developer サイトでの Xcode のダウンロード](images/xcode-web.png)</span>{#fig-build-xcode-web .mac-shadow}</span>
+<span id="cb4-48"><a href="#cb4-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-49"><a href="#cb4-49" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">@fig-build-xcode-web</span><span class="co">]</span>の赤枠の「<span class="co">[</span><span class="ot">Xcode 26.6 Universal &gt;</span><span class="co">]</span>{style="color: #0066CC;"}」の部分をクリックすると、<span class="in">`Xcode_26.6_Universal.xip`</span> というファイルがダウンロードされる。</span>
+<span id="cb4-50"><a href="#cb4-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-51"><a href="#cb4-51" aria-hidden="true" tabindex="-1"></a>ダウンロードしたファイルを開いて展開する^<span class="co">[</span><span class="ot">認証情報の確認と高圧縮率により、展開が完了するまで 5〜10 分程度かかる。</span><span class="co">]</span>と、<span class="in">`Xcode.app`</span> が生成される。</span>
+<span id="cb4-52"><a href="#cb4-52" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-53"><a href="#cb4-53" aria-hidden="true" tabindex="-1"></a><span class="al">![展開後の `Xcode.app`](images/xcode-web-unzipped.png)</span>{.mac-shadow}</span>
+<span id="cb4-54"><a href="#cb4-54" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-55"><a href="#cb4-55" aria-hidden="true" tabindex="-1"></a>この <span class="in">`Xcode.app`</span> をアプリケーションフォルダ（<span class="in">`/Applications`</span>）に移動すると、インストールが完了する。</span>
+<span id="cb4-56"><a href="#cb4-56" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb4-57"><a href="#cb4-57" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-58"><a href="#cb4-58" aria-hidden="true" tabindex="-1"></a><span class="fu">### Xcode の初回起動 {.unnumbered}</span></span>
+<span id="cb4-59"><a href="#cb4-59" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-60"><a href="#cb4-60" aria-hidden="true" tabindex="-1"></a><span class="in">`Xcode.app`</span> を開くと、最初に Xcode の利用に関する「<span class="co">[</span><span class="ot">Xcode and Apple SDKs Agreement</span><span class="co">](https://www.apple.com/legal/sla/docs/xcode.pdf)</span>{target="_blank"}」のライセンス契約内容が表示されるので、「Agree」を押して同意する。</span>
+<span id="cb4-61"><a href="#cb4-61" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-62"><a href="#cb4-62" aria-hidden="true" tabindex="-1"></a>次に、コンポーネントのインストール画面が表示される。macOS は最初から含まれているので、iOS にチェックをつけて「Install」を押す。ほかは任意である。</span>
+<span id="cb4-63"><a href="#cb4-63" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-64"><a href="#cb4-64" aria-hidden="true" tabindex="-1"></a><span class="al">![コンポーネントの選択](images/xcode-select-components.png)</span>{.mac-shadow width=70% style="border-radius: 25px;"}</span>
+<span id="cb4-65"><a href="#cb4-65" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-66"><a href="#cb4-66" aria-hidden="true" tabindex="-1"></a>インストールの許可画面が表示されるので、Touch ID などで管理者として認証する（<span class="co">[</span><span class="ot">@fig-build-xcode-touchid</span><span class="co">]</span>）と、コンポーネントのインストールが始まる（<span class="co">[</span><span class="ot">@fig-build-xcode-installing</span><span class="co">]</span>）。</span>
+<span id="cb4-67"><a href="#cb4-67" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-68"><a href="#cb4-68" aria-hidden="true" tabindex="-1"></a>::::{layout="<span class="co">[</span><span class="ot">5,7</span><span class="co">]</span>" layout-valign="center"}</span>
+<span id="cb4-69"><a href="#cb4-69" aria-hidden="true" tabindex="-1"></a><span class="al">![Touch ID による管理者認証](images/xcode-touchid.png)</span>{#fig-build-xcode-touchid .mac-shadow group="xcode-components"}</span>
+<span id="cb4-70"><a href="#cb4-70" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-71"><a href="#cb4-71" aria-hidden="true" tabindex="-1"></a><span class="al">![コンポーネントのインストール](images/xcode-installing-components.png)</span>{#fig-build-xcode-installing .mac-shadow group="xcode-components" style="border-radius: 25px;"}</span>
+<span id="cb4-72"><a href="#cb4-72" aria-hidden="true" tabindex="-1"></a>::::</span>
+<span id="cb4-73"><a href="#cb4-73" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-74"><a href="#cb4-74" aria-hidden="true" tabindex="-1"></a>コンポーネントのインストールが終わり、<span class="co">[</span><span class="ot">@fig-build-xcode-welcome</span><span class="co">]</span>のようなスタート画面が表示されれば、Xcode のセットアップは完了である。</span>
+<span id="cb4-75"><a href="#cb4-75" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-76"><a href="#cb4-76" aria-hidden="true" tabindex="-1"></a><span class="al">![Xcode のスタート画面](images/xcode-welcome.png)</span>{#fig-build-xcode-welcome .mac-shadow style="border-radius: 20px;"}</span>
+<span id="cb4-77"><a href="#cb4-77" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-78"><a href="#cb4-78" aria-hidden="true" tabindex="-1"></a><span class="fu">## ソースコードを入手する {#sec-build-clone}</span></span>
+<span id="cb4-79"><a href="#cb4-79" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-80"><a href="#cb4-80" aria-hidden="true" tabindex="-1"></a>アプリのソースコードは、GitHub^<span class="co">[</span><span class="ot">**GitHub** とは、**Git** というソースコード履歴管理ツールで管理されたコードをクラウド上に置き、共有や共同編集をするためのサービス。</span><span class="co">]</span>で公開している。Xcode を使って、これを Mac にクローン^<span class="co">[</span><span class="ot">Git における**クローン**とは、クラウド上のリポジトリから最新の状態をコピーすること。</span><span class="co">]</span>する。</span>
+<span id="cb4-81"><a href="#cb4-81" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-82"><a href="#cb4-82" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Xcode を起動する。<span class="co">[</span><span class="ot">@fig-build-xcode-welcome-clone</span><span class="co">]</span>のようなウェルカムウィンドウが表示されるので、「Clone Git Repository...」を選ぶ。</span>
+<span id="cb4-83"><a href="#cb4-83" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-84"><a href="#cb4-84" aria-hidden="true" tabindex="-1"></a>    <span class="al">![Xcode のウェルカムウィンドウ](images/xcode-welcome-clone.png)</span>{#fig-build-xcode-welcome-clone .mac-shadow style="border-radius: 22px;"}</span>
+<span id="cb4-85"><a href="#cb4-85" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-86"><a href="#cb4-86" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>次の URL をコピーして入力欄に貼り付け、ウィンドウ右下の「Clone」を押す。</span>
+<span id="cb4-87"><a href="#cb4-87" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-88"><a href="#cb4-88" aria-hidden="true" tabindex="-1"></a>    <span class="in">```{.txt .code-overflow-wrap}</span></span>
+<span id="cb4-89"><a href="#cb4-89" aria-hidden="true" tabindex="-1"></a><span class="in">    https://github.com/yumachin2003/sakaki-map-ios</span></span>
+<span id="cb4-90"><a href="#cb4-90" aria-hidden="true" tabindex="-1"></a><span class="in">    ```</span></span>
+<span id="cb4-91"><a href="#cb4-91" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-92"><a href="#cb4-92" aria-hidden="true" tabindex="-1"></a>    <span class="al">![リポジトリの URL の入力](images/xcode-clone-url.png)</span>{.mac-shadow style="border-radius: 26px;"}</span>
+<span id="cb4-93"><a href="#cb4-93" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-94"><a href="#cb4-94" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>確認（Verifying）が終わると保存先を聞かれるので、保存する場所を選ぶ。</span>
+<span id="cb4-95"><a href="#cb4-95" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-96"><a href="#cb4-96" aria-hidden="true" tabindex="-1"></a>    <span class="al">![プロジェクトの保存先の選択](images/xcode-clone-directory.png)</span>{.mac-shadow style="border-radius: 26px;"}</span>
+<span id="cb4-97"><a href="#cb4-97" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-98"><a href="#cb4-98" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>クローン（Cloning）が終わると、プロジェクトが自動的に開く。</span>
+<span id="cb4-99"><a href="#cb4-99" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-100"><a href="#cb4-100" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip}</span>
+<span id="cb4-101"><a href="#cb4-101" aria-hidden="true" tabindex="-1"></a>一度開いたプロジェクトは、ウェルカムウィンドウの右側に履歴として残る。次からは、ここからプロジェクトを開ける。</span>
+<span id="cb4-102"><a href="#cb4-102" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-103"><a href="#cb4-103" aria-hidden="true" tabindex="-1"></a><span class="al">![ウェルカムウィンドウに残るプロジェクトの履歴](images/xcode-welcome-history.png)</span>{.mac-shadow style="border-radius: 22px;"}</span>
+<span id="cb4-104"><a href="#cb4-104" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb4-105"><a href="#cb4-105" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-106"><a href="#cb4-106" aria-hidden="true" tabindex="-1"></a><span class="fu">## スキームを選ぶ</span></span>
+<span id="cb4-107"><a href="#cb4-107" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-108"><a href="#cb4-108" aria-hidden="true" tabindex="-1"></a>Xcode のツールバーで、スキーム（Scheme）が <span class="in">`sakaki-map-ios`</span> になっていることを確認する。別のスキームになっているときは、スキームの名前を押して、一覧から <span class="in">`sakaki-map-ios`</span> を選ぶ。</span>
+<span id="cb4-109"><a href="#cb4-109" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-110"><a href="#cb4-110" aria-hidden="true" tabindex="-1"></a><span class="al">![スキームの選択](images/xcode-select-scheme.png)</span>{.mac-shadow style="border-radius: 21px;"}</span>
+<span id="cb4-111"><a href="#cb4-111" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-112"><a href="#cb4-112" aria-hidden="true" tabindex="-1"></a><span class="fu">## 実行先を選ぶ</span></span>
+<span id="cb4-113"><a href="#cb4-113" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-114"><a href="#cb4-114" aria-hidden="true" tabindex="-1"></a>スキームの右にある実行先（Run Destination）を押し、「iOS Simulators」の中から **iPhone のシミュレーター（例：iPhone 17 Pro）** を選ぶ。アプリは iOS {{&lt; var minimum_ios_ver &gt;}} 以降で動くため、**iOS {{&lt; var minimum_ios_ver &gt;}} 以降**のシミュレーターを選ぶ。</span>
+<span id="cb4-115"><a href="#cb4-115" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-116"><a href="#cb4-116" aria-hidden="true" tabindex="-1"></a><span class="al">![実行先の選択](images/xcode-select-destination.png)</span></span>
+<span id="cb4-117"><a href="#cb4-117" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-118"><a href="#cb4-118" aria-hidden="true" tabindex="-1"></a>::: {.callout-warning title="注意"}</span>
+<span id="cb4-119"><a href="#cb4-119" aria-hidden="true" tabindex="-1"></a>「Any iOS Simulator Device」は、ビルドだけを行うための実行先である。これを選んだままだと、ビルドはできてもシミュレーターでアプリを起動できない。</span>
+<span id="cb4-120"><a href="#cb4-120" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb4-121"><a href="#cb4-121" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-122"><a href="#cb4-122" aria-hidden="true" tabindex="-1"></a>表示されるシミュレーターの機種は、Mac にインストールされているものによって異なる。iOS {{&lt; var minimum_ios_ver &gt;}} 以降であれば、どの機種を選んでもよい。</span>
+<span id="cb4-123"><a href="#cb4-123" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-124"><a href="#cb4-124" aria-hidden="true" tabindex="-1"></a><span class="fu">## ビルドして起動する</span></span>
+<span id="cb4-125"><a href="#cb4-125" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-126"><a href="#cb4-126" aria-hidden="true" tabindex="-1"></a>Xcode で {{&lt; kbd cf5733e5-0370-4aae-8689-61bad1dd9ec0<span class="dv">&amp;#x2318;</span> &gt;}} + {{&lt; kbd R &gt;}} を押すと、ビルドが始まる。ビルドが終わると、選んだシミュレーターが「<span class="al">![](images/xcode-simulator.png)</span>{height=1.5em style="vertical-align: top;"}Simulator」アプリとして起動し、画面に iPhone が表示される。ビルドしたアプリは自動的に起動する。</span>
+<span id="cb4-127"><a href="#cb4-127" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-128"><a href="#cb4-128" aria-hidden="true" tabindex="-1"></a><span class="al">![Xcode と Simulator を開いた状態](images/xcode-and-simulator.png)</span>{.mac-mockup}</span>
+<span id="cb4-129"><a href="#cb4-129" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-130"><a href="#cb4-130" aria-hidden="true" tabindex="-1"></a>ビルドの進み具合は、ツールバーの中央に表示される。初回はビルドに加えてシミュレーターの起動にも時間がかかるため、アプリが開くまで数分かかることがある。2 回目以降は、変更した部分だけをビルドするため速くなる。</span>
+<span id="cb4-131"><a href="#cb4-131" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-132"><a href="#cb4-132" aria-hidden="true" tabindex="-1"></a>アプリが起動したあとの使い方は、iPhone で使う場合と同じである（<span class="co">[</span><span class="ot">「インストールと起動」の章</span><span class="co">](install.qmd)</span>の「はじめて起動する」を参照）。</span>
+<span id="cb4-133"><a href="#cb4-133" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-134"><a href="#cb4-134" aria-hidden="true" tabindex="-1"></a>::: {.callout-important}</span>
+<span id="cb4-135"><a href="#cb4-135" aria-hidden="true" tabindex="-1"></a>シミュレーターでは、パスキーを使ったアカウントの登録・ログインができない。そのため、シミュレーターで確認できるのは、最初の画面（アカウントを作る画面）までである。地図の画面などを使うには、App Store から入手したアプリを iPhone で使う。</span>
+<span id="cb4-136"><a href="#cb4-136" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb4-137"><a href="#cb4-137" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-138"><a href="#cb4-138" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip title="アプリを止める・もう一度起動する"}</span>
+<span id="cb4-139"><a href="#cb4-139" aria-hidden="true" tabindex="-1"></a>アプリを止めるときは、{{&lt; kbd cf5733e5-0370-4aae-8689-61bad1dd9ec0<span class="dv">&amp;#x2318;</span> &gt;}} + {{&lt; kbd . &gt;}} を押す。止めたあとも、シミュレーターのホーム画面からアプリを開けば、そのまま使える。</span>
+<span id="cb4-140"><a href="#cb4-140" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb4-141"><a href="#cb4-141" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-142"><a href="#cb4-142" aria-hidden="true" tabindex="-1"></a>::: {.callout-warning title="ビルドに失敗した場合"}</span>
+<span id="cb4-143"><a href="#cb4-143" aria-hidden="true" tabindex="-1"></a>ビルドに失敗すると、ツールバーに <span class="dt">&lt;</span><span class="kw">i</span><span class="ot"> class</span><span class="op">=</span><span class="st">"bi bi-x-circle-fill"</span><span class="ot"> style</span><span class="op">=</span><span class="st">"color: #DF0011"</span><span class="dt">&gt;&lt;/</span><span class="kw">i</span><span class="dt">&gt;</span> が表示される。これを押すと、左側のナビゲーターにエラーの一覧が表示される。まずは、スキームが <span class="in">`sakaki-map-ios`</span> になっているか、実行先が iOS {{&lt; var minimum_ios_ver &gt;}} 以降のシミュレーターになっているかを確認する。</span>
+<span id="cb4-144"><a href="#cb4-144" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="コピー" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+</div></div></div></div></div>
+</div> <!-- /content -->
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+</body></html>
