@@ -1,3 +1,5 @@
 include:
   - _style.css
   - _script.js
+exclude:
+  - README.md
