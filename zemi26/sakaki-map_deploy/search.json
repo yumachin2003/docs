@@ -24,7 +24,7 @@
     "href": "index.html#システム要件",
     "title": "さかき思い出マップ デプロイマニュアル",
     "section": "システム要件",
-    "text": "システム要件\n本書での解説に用いたシステムの要件は、以下の通りである。\n\nサーバー\n\n\n\n\n\n\n\n\nホスト側（自分のPC）\nサーバー側\n\n\n\n\n\n\nWindows 11 25H2 (OS build 26200.7623)\nPowerShell v7.4.13\nWSL v2.6.3.0 (Kernel v6.6.87.2-1)\nDocker \n\n\nLinux Ubuntu 24.04.3 LTS |\nbash v5.2.21 |\napt v2.8.4 |\nApptainer v1.4.4\n\n\n\n\n\n\nアプリ\n\n\n\n\n\n\n\n開発用の Mac\n実行する端末\n\n\n\n\n\nmacOS Tahoe 26.7.4\nXcode 26.6\nzsh v5.9 (x86_64-apple-darwin25.0)\nHomebrew v7.0.16\n\n\niPhone（iOS 26.0 以降）\n\n\n\n\nまた、提供されるDockerイメージは、GitHub Actionsにより以下の環境でビルドされた1。\n\nUbuntu 26.04（ランナーイメージ 20261122.9.1）\nDocker v29.4.2\nDocker Buildx v0.39.1",
+    "text": "システム要件\n本書での解説に用いたシステムの要件は、以下の通りである。\n\nサーバー\n\n\n\n\n\n\n\nホスト側（自分のPC）\nサーバー側\n\n\n\n\n\nWindows 11 25H2 (OS build 26200.7623)\nPowerShell v7.4.13\nWSL v2.6.3.0 (Kernel v6.6.87.2-1)\nDocker \n\n\nLinux Ubuntu 24.04.3 LTS\nbash v5.2.21\napt v2.8.4\nApptainer v1.4.4\n\n\n\n\n\n\nアプリ\n\n\n\n\n\n\n\n開発用の Mac\n実行する端末\n\n\n\n\n\nmacOS Tahoe 26.7.4\nXcode 26.6\nzsh v5.9 (x86_64-apple-darwin25.0)\nHomebrew v7.0.16\n\n\niPhone（iOS 26.0 以降）\n\n\n\n\nまた、提供されるDockerイメージは、GitHub Actionsにより以下の環境でビルドされた1。\n\nUbuntu 26.04（ランナーイメージ 20261122.9.1）\nDocker v29.4.2\nDocker Buildx v0.39.1",
     "crumbs": [
       "はじめに"
     ]
