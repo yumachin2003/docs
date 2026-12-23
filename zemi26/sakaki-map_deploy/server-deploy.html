@@ -2,17 +2,23 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.26">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>3&nbsp; サーバーのデプロイ – さかき思い出マップ デプロイマニュアル</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -69,15 +75,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="./server-apptainer.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-f28835dc6d9b6bf0dccbcc288d53b162.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-672f1fbb377925454a35efb7008a2eda.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="site_libs/quarto-contrib/kbd/kbd.js"></script>
 <link href="site_libs/quarto-contrib/kbd/kbd.css" rel="stylesheet">
 <script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
@@ -116,17 +122,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link rel="stylesheet" href="_style.css">
 </head>
 
-<body class="nav-sidebar floating quarto-light">
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">メインコンテンツにスキップ</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="ツールバー">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="サイドバーを切り替える" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./server-docker.html">サーバー編</a></li><li class="breadcrumb-item"><a href="./server-deploy.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">サーバーのデプロイ</span></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="サイドバーを切り替える" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="パンくずリスト"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./server-docker.html">サーバー編</a></li><li class="breadcrumb-item"><a href="./server-deploy.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">サーバーのデプロイ</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="サーチ" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -137,7 +143,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="ウェブサイト">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="./">さかき思い出マップ デプロイマニュアル</a> 
@@ -158,13 +164,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">サーバー編</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="セクションを切り替え">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">サーバー編</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./server-docker.html" class="sidebar-item-text sidebar-link">
@@ -187,13 +190,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text">アプリ編</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="セクションを切り替え">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">アプリ編</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./app-prepare.html" class="sidebar-item-text sidebar-link">
@@ -210,13 +210,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text">付録</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="セクションを切り替え">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">付録</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./wsl.html" class="sidebar-item-text sidebar-link">
@@ -249,7 +246,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">目次</h2>
    
   <ul>
@@ -267,9 +264,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./server-docker.html">サーバー編</a></li><li class="breadcrumb-item"><a href="./server-deploy.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">サーバーのデプロイ</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="パンくずリスト"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./server-docker.html">サーバー編</a></li><li class="breadcrumb-item"><a href="./server-deploy.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">サーバーのデプロイ</span></a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">サーバーのデプロイ</span></h1>
 </div>
@@ -288,7 +285,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<div class="callout callout-style-default callout-tip callout-titled" title="環境変数ファイルについて">
+<div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -368,70 +365,70 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-with-filename-file">
 <pre><strong>server:~/sakaki-map/start_server.sh</strong></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" data-filename="server:~/sakaki-map/start_server.sh"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1"></a><span class="co">#!/bin/bash</span></span>
-<span id="cb3-2"><a href="#cb3-2"></a><span class="co"># 設定: インスタンス名とイメージ名</span></span>
-<span id="cb3-3"><a href="#cb3-3"></a><span class="va">INSTANCE_NAME</span><span class="op">=</span><span class="st">"sakaki-map"</span></span>
-<span id="cb3-4"><a href="#cb3-4"></a><span class="va">IMAGE_NAME</span><span class="op">=</span><span class="st">"server.sif"</span></span>
-<span id="cb3-5"><a href="#cb3-5"></a><span class="va">SERVICE_NAME</span><span class="op">=</span><span class="st">"sakaki-map.service"</span></span>
-<span id="cb3-6"><a href="#cb3-6"></a><span class="va">REPO</span><span class="op">=</span><span class="st">"yumachin2003/sakaki-map-backend"</span></span>
-<span id="cb3-7"><a href="#cb3-7"></a></span>
-<span id="cb3-8"><a href="#cb3-8"></a><span class="co"># 引数の解析</span></span>
-<span id="cb3-9"><a href="#cb3-9"></a><span class="va">SKIP_BUILD</span><span class="op">=</span>false</span>
-<span id="cb3-10"><a href="#cb3-10"></a><span class="cf">for</span> arg <span class="kw">in</span> <span class="st">"</span><span class="va">$@</span><span class="st">"</span><span class="kw">;</span> <span class="cf">do</span></span>
-<span id="cb3-11"><a href="#cb3-11"></a>    <span class="cf">if</span> <span class="bu">[</span> <span class="st">"</span><span class="va">$arg</span><span class="st">"</span> <span class="ot">==</span> <span class="st">"--skip-build"</span> <span class="bu">]</span> <span class="kw">||</span> <span class="bu">[</span> <span class="st">"</span><span class="va">$arg</span><span class="st">"</span> <span class="ot">==</span> <span class="st">"-s"</span> <span class="bu">]</span><span class="kw">;</span> <span class="cf">then</span></span>
-<span id="cb3-12"><a href="#cb3-12"></a>        <span class="va">SKIP_BUILD</span><span class="op">=</span>true</span>
-<span id="cb3-13"><a href="#cb3-13"></a>    <span class="cf">fi</span></span>
-<span id="cb3-14"><a href="#cb3-14"></a><span class="cf">done</span></span>
-<span id="cb3-15"><a href="#cb3-15"></a></span>
-<span id="cb3-16"><a href="#cb3-16"></a><span class="bu">echo</span> <span class="st">"--- 🚀 </span><span class="va">$INSTANCE_NAME</span><span class="st"> のデプロイを開始します ---"</span></span>
-<span id="cb3-17"><a href="#cb3-17"></a></span>
-<span id="cb3-18"><a href="#cb3-18"></a><span class="co"># 0. SIFの準備</span></span>
-<span id="cb3-19"><a href="#cb3-19"></a><span class="bu">cd</span> ~/sakaki-map</span>
-<span id="cb3-20"><a href="#cb3-20"></a></span>
-<span id="cb3-21"><a href="#cb3-21"></a><span class="cf">if</span> <span class="bu">[</span> <span class="st">"</span><span class="va">$SKIP_BUILD</span><span class="st">"</span> <span class="ot">=</span> true <span class="bu">]</span><span class="kw">;</span> <span class="cf">then</span></span>
-<span id="cb3-22"><a href="#cb3-22"></a>    <span class="bu">echo</span> <span class="st">"⏭️  ビルドをスキップします。"</span></span>
-<span id="cb3-23"><a href="#cb3-23"></a>    <span class="cf">if</span> <span class="bu">[</span> <span class="ot">!</span> <span class="ot">-f</span> <span class="st">"</span><span class="va">$IMAGE_NAME</span><span class="st">"</span> <span class="bu">]</span><span class="kw">;</span> <span class="cf">then</span></span>
-<span id="cb3-24"><a href="#cb3-24"></a>        <span class="bu">echo</span> <span class="st">"❌ エラー: </span><span class="va">$IMAGE_NAME</span><span class="st"> が見つかりません。ビルドが必要です。"</span></span>
-<span id="cb3-25"><a href="#cb3-25"></a>        <span class="bu">exit</span> 1</span>
-<span id="cb3-26"><a href="#cb3-26"></a>    <span class="cf">fi</span></span>
-<span id="cb3-27"><a href="#cb3-27"></a><span class="cf">else</span></span>
-<span id="cb3-28"><a href="#cb3-28"></a>    <span class="bu">echo</span> <span class="st">"🔍 Docker Hub から最新のバックエンドタグを取得中..."</span></span>
-<span id="cb3-29"><a href="#cb3-29"></a>    <span class="va">RESPONSE</span><span class="op">=</span><span class="va">$(</span><span class="ex">curl</span> <span class="at">-s</span> <span class="at">-f</span> <span class="st">"https://hub.docker.com/v2/repositories/</span><span class="va">${REPO}</span><span class="st">/tags/?page_size=20"</span><span class="va">)</span></span>
-<span id="cb3-30"><a href="#cb3-30"></a></span>
-<span id="cb3-31"><a href="#cb3-31"></a>    <span class="cf">if</span> <span class="bu">[</span> <span class="va">$?</span> <span class="ot">-ne</span> 0 <span class="bu">]</span> <span class="kw">||</span> <span class="bu">[</span> <span class="ot">-z</span> <span class="st">"</span><span class="va">$RESPONSE</span><span class="st">"</span> <span class="bu">]</span><span class="kw">;</span> <span class="cf">then</span></span>
-<span id="cb3-32"><a href="#cb3-32"></a>        <span class="bu">echo</span> <span class="st">"⚠️  タグの取得に失敗しました。'latest' を使用します。"</span></span>
-<span id="cb3-33"><a href="#cb3-33"></a>        <span class="va">TAG</span><span class="op">=</span><span class="st">"latest"</span></span>
-<span id="cb3-34"><a href="#cb3-34"></a>    <span class="cf">else</span></span>
-<span id="cb3-35"><a href="#cb3-35"></a>        <span class="va">TAG</span><span class="op">=</span><span class="va">$(</span><span class="bu">echo</span> <span class="st">"</span><span class="va">$RESPONSE</span><span class="st">"</span> <span class="kw">|</span> <span class="fu">grep</span> <span class="at">-o</span> <span class="st">'"name": *"[^"]*"'</span> <span class="kw">|</span> <span class="fu">sed</span> <span class="st">'s/"name": *"\([^"]*\)"/\1/'</span> <span class="kw">|</span> <span class="fu">grep</span> <span class="st">"^v"</span> <span class="kw">|</span> <span class="fu">sort</span> <span class="at">-V</span> <span class="at">-r</span> <span class="kw">|</span> <span class="fu">head</span> <span class="at">-n</span> 1<span class="va">)</span></span>
-<span id="cb3-36"><a href="#cb3-36"></a>        <span class="bu">[</span> <span class="ot">-z</span> <span class="st">"</span><span class="va">$TAG</span><span class="st">"</span> <span class="bu">]</span> <span class="kw">&amp;&amp;</span> <span class="va">TAG</span><span class="op">=</span><span class="st">"latest"</span></span>
-<span id="cb3-37"><a href="#cb3-37"></a>    <span class="cf">fi</span></span>
-<span id="cb3-38"><a href="#cb3-38"></a>    <span class="bu">echo</span> <span class="st">"✨ 使用するタグ: </span><span class="va">$TAG</span><span class="st">"</span></span>
-<span id="cb3-39"><a href="#cb3-39"></a></span>
-<span id="cb3-40"><a href="#cb3-40"></a>    <span class="va">DOCKER_IMAGE</span><span class="op">=</span><span class="st">"docker://</span><span class="va">${REPO}</span><span class="st">:</span><span class="va">${TAG}</span><span class="st">"</span></span>
-<span id="cb3-41"><a href="#cb3-41"></a>    <span class="bu">echo</span> <span class="st">"🏗️  Docker イメージを SIF に変換しています (</span><span class="va">$IMAGE_NAME</span><span class="st">)..."</span></span>
-<span id="cb3-42"><a href="#cb3-42"></a>    <span class="cf">if</span> <span class="ot">! </span><span class="ex">apptainer</span> build <span class="at">--force</span> <span class="st">"</span><span class="va">$IMAGE_NAME</span><span class="st">"</span> <span class="st">"</span><span class="va">$DOCKER_IMAGE</span><span class="st">"</span><span class="kw">;</span> <span class="cf">then</span></span>
-<span id="cb3-43"><a href="#cb3-43"></a>        <span class="bu">echo</span> <span class="st">"❌ エラー: SIFの作成に失敗しました。"</span></span>
-<span id="cb3-44"><a href="#cb3-44"></a>        <span class="bu">exit</span> 1</span>
-<span id="cb3-45"><a href="#cb3-45"></a>    <span class="cf">fi</span></span>
-<span id="cb3-46"><a href="#cb3-46"></a><span class="cf">fi</span></span>
-<span id="cb3-47"><a href="#cb3-47"></a></span>
-<span id="cb3-48"><a href="#cb3-48"></a><span class="co"># 1. 必要なディレクトリの準備</span></span>
-<span id="cb3-49"><a href="#cb3-49"></a><span class="fu">mkdir</span> <span class="at">-p</span> logs instance static/uploads</span>
-<span id="cb3-50"><a href="#cb3-50"></a></span>
-<span id="cb3-51"><a href="#cb3-51"></a><span class="co"># 2. Systemd サービスを利用した再起動</span></span>
-<span id="cb3-52"><a href="#cb3-52"></a><span class="bu">echo</span> <span class="st">"🔄 Systemd サービスを再起動しています..."</span></span>
-<span id="cb3-53"><a href="#cb3-53"></a></span>
-<span id="cb3-54"><a href="#cb3-54"></a><span class="ex">systemctl</span> <span class="at">--user</span> daemon-reload</span>
-<span id="cb3-55"><a href="#cb3-55"></a><span class="ex">systemctl</span> <span class="at">--user</span> restart <span class="st">"</span><span class="va">$SERVICE_NAME</span><span class="st">"</span></span>
-<span id="cb3-56"><a href="#cb3-56"></a></span>
-<span id="cb3-57"><a href="#cb3-57"></a><span class="co"># 3. 起動確認</span></span>
-<span id="cb3-58"><a href="#cb3-58"></a><span class="cf">if</span> <span class="bu">[</span> <span class="va">$?</span> <span class="ot">-eq</span> 0 <span class="bu">]</span><span class="kw">;</span> <span class="cf">then</span></span>
-<span id="cb3-59"><a href="#cb3-59"></a>    <span class="bu">echo</span> <span class="st">"--- ✅ デプロイ完了 ---"</span></span>
-<span id="cb3-60"><a href="#cb3-60"></a>    <span class="bu">echo</span> <span class="st">"* </span><span class="dt">\`</span><span class="st">journalctl --user -u sakaki-map.service -f</span><span class="dt">\`</span><span class="st"> でログを確認できます。"</span></span>
-<span id="cb3-61"><a href="#cb3-61"></a><span class="cf">else</span></span>
-<span id="cb3-62"><a href="#cb3-62"></a>    <span class="bu">echo</span> <span class="st">"❌ エラー: サービスの起動に失敗しました。"</span></span>
-<span id="cb3-63"><a href="#cb3-63"></a>    <span class="bu">exit</span> 1</span>
-<span id="cb3-64"><a href="#cb3-64"></a><span class="cf">fi</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" data-filename="server:~/sakaki-map/start_server.sh"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-label="1"></a><span class="co">#!/bin/bash</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-label="2"></a><span class="co"># 設定: インスタンス名とイメージ名</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-label="3"></a><span class="va">INSTANCE_NAME</span><span class="op">=</span><span class="st">"sakaki-map"</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-label="4"></a><span class="va">IMAGE_NAME</span><span class="op">=</span><span class="st">"server.sif"</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-label="5"></a><span class="va">SERVICE_NAME</span><span class="op">=</span><span class="st">"sakaki-map.service"</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-label="6"></a><span class="va">REPO</span><span class="op">=</span><span class="st">"yumachin2003/sakaki-map-backend"</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-label="7"></a></span>
+<span id="cb3-8"><a href="#cb3-8" aria-label="8"></a><span class="co"># 引数の解析</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-label="9"></a><span class="va">SKIP_BUILD</span><span class="op">=</span>false</span>
+<span id="cb3-10"><a href="#cb3-10" aria-label="10"></a><span class="cf">for</span> arg <span class="kw">in</span> <span class="st">"</span><span class="va">$@</span><span class="st">"</span><span class="kw">;</span> <span class="cf">do</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-label="11"></a>    <span class="cf">if</span> <span class="bu">[</span> <span class="st">"</span><span class="va">$arg</span><span class="st">"</span> <span class="ot">==</span> <span class="st">"--skip-build"</span> <span class="bu">]</span> <span class="kw">||</span> <span class="bu">[</span> <span class="st">"</span><span class="va">$arg</span><span class="st">"</span> <span class="ot">==</span> <span class="st">"-s"</span> <span class="bu">]</span><span class="kw">;</span> <span class="cf">then</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-label="12"></a>        <span class="va">SKIP_BUILD</span><span class="op">=</span>true</span>
+<span id="cb3-13"><a href="#cb3-13" aria-label="13"></a>    <span class="cf">fi</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-label="14"></a><span class="cf">done</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-label="15"></a></span>
+<span id="cb3-16"><a href="#cb3-16" aria-label="16"></a><span class="bu">echo</span> <span class="st">"--- 🚀 </span><span class="va">$INSTANCE_NAME</span><span class="st"> のデプロイを開始します ---"</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-label="17"></a></span>
+<span id="cb3-18"><a href="#cb3-18" aria-label="18"></a><span class="co"># 0. SIFの準備</span></span>
+<span id="cb3-19"><a href="#cb3-19" aria-label="19"></a><span class="bu">cd</span> ~/sakaki-map</span>
+<span id="cb3-20"><a href="#cb3-20" aria-label="20"></a></span>
+<span id="cb3-21"><a href="#cb3-21" aria-label="21"></a><span class="cf">if</span> <span class="bu">[</span> <span class="st">"</span><span class="va">$SKIP_BUILD</span><span class="st">"</span> <span class="ot">=</span> true <span class="bu">]</span><span class="kw">;</span> <span class="cf">then</span></span>
+<span id="cb3-22"><a href="#cb3-22" aria-label="22"></a>    <span class="bu">echo</span> <span class="st">"⏭️  ビルドをスキップします。"</span></span>
+<span id="cb3-23"><a href="#cb3-23" aria-label="23"></a>    <span class="cf">if</span> <span class="bu">[</span> <span class="ot">!</span> <span class="ot">-f</span> <span class="st">"</span><span class="va">$IMAGE_NAME</span><span class="st">"</span> <span class="bu">]</span><span class="kw">;</span> <span class="cf">then</span></span>
+<span id="cb3-24"><a href="#cb3-24" aria-label="24"></a>        <span class="bu">echo</span> <span class="st">"❌ エラー: </span><span class="va">$IMAGE_NAME</span><span class="st"> が見つかりません。ビルドが必要です。"</span></span>
+<span id="cb3-25"><a href="#cb3-25" aria-label="25"></a>        <span class="bu">exit</span> 1</span>
+<span id="cb3-26"><a href="#cb3-26" aria-label="26"></a>    <span class="cf">fi</span></span>
+<span id="cb3-27"><a href="#cb3-27" aria-label="27"></a><span class="cf">else</span></span>
+<span id="cb3-28"><a href="#cb3-28" aria-label="28"></a>    <span class="bu">echo</span> <span class="st">"🔍 Docker Hub から最新のバックエンドタグを取得中..."</span></span>
+<span id="cb3-29"><a href="#cb3-29" aria-label="29"></a>    <span class="va">RESPONSE</span><span class="op">=</span><span class="va">$(</span><span class="ex">curl</span> <span class="at">-s</span> <span class="at">-f</span> <span class="st">"https://hub.docker.com/v2/repositories/</span><span class="va">${REPO}</span><span class="st">/tags/?page_size=20"</span><span class="va">)</span></span>
+<span id="cb3-30"><a href="#cb3-30" aria-label="30"></a></span>
+<span id="cb3-31"><a href="#cb3-31" aria-label="31"></a>    <span class="cf">if</span> <span class="bu">[</span> <span class="va">$?</span> <span class="ot">-ne</span> 0 <span class="bu">]</span> <span class="kw">||</span> <span class="bu">[</span> <span class="ot">-z</span> <span class="st">"</span><span class="va">$RESPONSE</span><span class="st">"</span> <span class="bu">]</span><span class="kw">;</span> <span class="cf">then</span></span>
+<span id="cb3-32"><a href="#cb3-32" aria-label="32"></a>        <span class="bu">echo</span> <span class="st">"⚠️  タグの取得に失敗しました。'latest' を使用します。"</span></span>
+<span id="cb3-33"><a href="#cb3-33" aria-label="33"></a>        <span class="va">TAG</span><span class="op">=</span><span class="st">"latest"</span></span>
+<span id="cb3-34"><a href="#cb3-34" aria-label="34"></a>    <span class="cf">else</span></span>
+<span id="cb3-35"><a href="#cb3-35" aria-label="35"></a>        <span class="va">TAG</span><span class="op">=</span><span class="va">$(</span><span class="bu">echo</span> <span class="st">"</span><span class="va">$RESPONSE</span><span class="st">"</span> <span class="kw">|</span> <span class="fu">grep</span> <span class="at">-o</span> <span class="st">'"name": *"[^"]*"'</span> <span class="kw">|</span> <span class="fu">sed</span> <span class="st">'s/"name": *"\([^"]*\)"/\1/'</span> <span class="kw">|</span> <span class="fu">grep</span> <span class="st">"^v"</span> <span class="kw">|</span> <span class="fu">sort</span> <span class="at">-V</span> <span class="at">-r</span> <span class="kw">|</span> <span class="fu">head</span> <span class="at">-n</span> 1<span class="va">)</span></span>
+<span id="cb3-36"><a href="#cb3-36" aria-label="36"></a>        <span class="bu">[</span> <span class="ot">-z</span> <span class="st">"</span><span class="va">$TAG</span><span class="st">"</span> <span class="bu">]</span> <span class="kw">&amp;&amp;</span> <span class="va">TAG</span><span class="op">=</span><span class="st">"latest"</span></span>
+<span id="cb3-37"><a href="#cb3-37" aria-label="37"></a>    <span class="cf">fi</span></span>
+<span id="cb3-38"><a href="#cb3-38" aria-label="38"></a>    <span class="bu">echo</span> <span class="st">"✨ 使用するタグ: </span><span class="va">$TAG</span><span class="st">"</span></span>
+<span id="cb3-39"><a href="#cb3-39" aria-label="39"></a></span>
+<span id="cb3-40"><a href="#cb3-40" aria-label="40"></a>    <span class="va">DOCKER_IMAGE</span><span class="op">=</span><span class="st">"docker://</span><span class="va">${REPO}</span><span class="st">:</span><span class="va">${TAG}</span><span class="st">"</span></span>
+<span id="cb3-41"><a href="#cb3-41" aria-label="41"></a>    <span class="bu">echo</span> <span class="st">"🏗️  Docker イメージを SIF に変換しています (</span><span class="va">$IMAGE_NAME</span><span class="st">)..."</span></span>
+<span id="cb3-42"><a href="#cb3-42" aria-label="42"></a>    <span class="cf">if</span> <span class="ot">! </span><span class="ex">apptainer</span> build <span class="at">--force</span> <span class="st">"</span><span class="va">$IMAGE_NAME</span><span class="st">"</span> <span class="st">"</span><span class="va">$DOCKER_IMAGE</span><span class="st">"</span><span class="kw">;</span> <span class="cf">then</span></span>
+<span id="cb3-43"><a href="#cb3-43" aria-label="43"></a>        <span class="bu">echo</span> <span class="st">"❌ エラー: SIFの作成に失敗しました。"</span></span>
+<span id="cb3-44"><a href="#cb3-44" aria-label="44"></a>        <span class="bu">exit</span> 1</span>
+<span id="cb3-45"><a href="#cb3-45" aria-label="45"></a>    <span class="cf">fi</span></span>
+<span id="cb3-46"><a href="#cb3-46" aria-label="46"></a><span class="cf">fi</span></span>
+<span id="cb3-47"><a href="#cb3-47" aria-label="47"></a></span>
+<span id="cb3-48"><a href="#cb3-48" aria-label="48"></a><span class="co"># 1. 必要なディレクトリの準備</span></span>
+<span id="cb3-49"><a href="#cb3-49" aria-label="49"></a><span class="fu">mkdir</span> <span class="at">-p</span> logs instance static/uploads</span>
+<span id="cb3-50"><a href="#cb3-50" aria-label="50"></a></span>
+<span id="cb3-51"><a href="#cb3-51" aria-label="51"></a><span class="co"># 2. Systemd サービスを利用した再起動</span></span>
+<span id="cb3-52"><a href="#cb3-52" aria-label="52"></a><span class="bu">echo</span> <span class="st">"🔄 Systemd サービスを再起動しています..."</span></span>
+<span id="cb3-53"><a href="#cb3-53" aria-label="53"></a></span>
+<span id="cb3-54"><a href="#cb3-54" aria-label="54"></a><span class="ex">systemctl</span> <span class="at">--user</span> daemon-reload</span>
+<span id="cb3-55"><a href="#cb3-55" aria-label="55"></a><span class="ex">systemctl</span> <span class="at">--user</span> restart <span class="st">"</span><span class="va">$SERVICE_NAME</span><span class="st">"</span></span>
+<span id="cb3-56"><a href="#cb3-56" aria-label="56"></a></span>
+<span id="cb3-57"><a href="#cb3-57" aria-label="57"></a><span class="co"># 3. 起動確認</span></span>
+<span id="cb3-58"><a href="#cb3-58" aria-label="58"></a><span class="cf">if</span> <span class="bu">[</span> <span class="va">$?</span> <span class="ot">-eq</span> 0 <span class="bu">]</span><span class="kw">;</span> <span class="cf">then</span></span>
+<span id="cb3-59"><a href="#cb3-59" aria-label="59"></a>    <span class="bu">echo</span> <span class="st">"--- ✅ デプロイ完了 ---"</span></span>
+<span id="cb3-60"><a href="#cb3-60" aria-label="60"></a>    <span class="bu">echo</span> <span class="st">"* </span><span class="dt">\`</span><span class="st">journalctl --user -u sakaki-map.service -f</span><span class="dt">\`</span><span class="st"> でログを確認できます。"</span></span>
+<span id="cb3-61"><a href="#cb3-61" aria-label="61"></a><span class="cf">else</span></span>
+<span id="cb3-62"><a href="#cb3-62" aria-label="62"></a>    <span class="bu">echo</span> <span class="st">"❌ エラー: サービスの起動に失敗しました。"</span></span>
+<span id="cb3-63"><a href="#cb3-63" aria-label="63"></a>    <span class="bu">exit</span> 1</span>
+<span id="cb3-64"><a href="#cb3-64" aria-label="64"></a><span class="cf">fi</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>作成したスクリプトに実行権限を付与する。</p>
 <div class="code-with-filename">
@@ -440,7 +437,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" data-filename="bash"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">chmod</span> +x start_server.sh</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div class="callout callout-style-default callout-note callout-titled" title="使用するイメージのタグ">
+<div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -454,7 +451,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>スクリプトの実行時に表示される<code>✨ 使用するタグ:</code>の値が、<a href="https://hub.docker.com/r/yumachin2003/sakaki-map-backend/tags" target="_blank">Docker HubのTagsページ</a>に表示されている最新のタグと同じであれば、最新のバージョンがデプロイされている。</p>
 </div>
 </div>
-<div class="callout callout-style-default callout-tip callout-titled" title="SIFの作成をスキップする">
+<div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -487,7 +484,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </figure>
 </div>
-<div class="callout callout-style-default callout-note callout-titled" title="クロスチェックで使用するポート番号">
+<div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -535,7 +532,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 </tbody>
 </table>
-<p>サーバーの443番ポートで待ち受けているApacheは、<code>/sakaki-map-xc/</code>へのリクエストをクロスチェック用の5011番へ転送するように設定済みである。そのため、本書の手順でApacheの設定を変更する必要はない。 <!-- TODO: Apacheの管理者に、/sakaki-map-xc/ をパスを残したまま 127.0.0.1:5011 へ転送する設定になっているか確認する --></p>
+<p>サーバーの443番ポートで待ち受けているApacheは、<code>/sakaki-map-xc/</code>へのリクエストをクロスチェック用の5011番へ転送するように設定済みである。そのため、本書の手順でApacheの設定を変更する必要はない。</p>
 </div>
 </div>
 <p>Nanoエディタで<code>nginx.conf</code>を新規作成する。</p>
@@ -550,46 +547,46 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-with-filename-file">
 <pre><strong>server:~/sakaki-map/nginx.conf</strong></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7" data-filename="server:~/sakaki-map/nginx.conf"><pre class="sourceCode numberSource nginx number-lines code-with-copy"><code class="sourceCode nginx"><span id="cb7-1"><a href="#cb7-1"></a><span class="fu">worker_processes</span> <span class="dv">1</span><span class="op">;</span></span>
-<span id="cb7-2"><a href="#cb7-2"></a><span class="fu">pid</span> /tmp/nginx.pid<span class="op">;</span></span>
-<span id="cb7-3"><a href="#cb7-3"></a><span class="fu">error_log</span> /app/logs/nginx_error.log <span class="cn">warn</span><span class="op">;</span></span>
-<span id="cb7-4"><a href="#cb7-4"></a></span>
-<span id="cb7-5"><a href="#cb7-5"></a><span class="kw">events</span> <span class="op">{</span></span>
-<span id="cb7-6"><a href="#cb7-6"></a>    <span class="fu">worker_connections</span> <span class="dv">1024</span><span class="op">;</span></span>
-<span id="cb7-7"><a href="#cb7-7"></a><span class="op">}</span></span>
-<span id="cb7-8"><a href="#cb7-8"></a></span>
-<span id="cb7-9"><a href="#cb7-9"></a><span class="kw">http</span> <span class="op">{</span></span>
-<span id="cb7-10"><a href="#cb7-10"></a>    <span class="fu">include</span>       /etc/nginx/mime.types<span class="op">;</span></span>
-<span id="cb7-11"><a href="#cb7-11"></a>    <span class="fu">default_type</span>  application/octet-stream<span class="op">;</span></span>
-<span id="cb7-12"><a href="#cb7-12"></a></span>
-<span id="cb7-13"><a href="#cb7-13"></a>    <span class="fu">client_body_temp_path</span> /tmp/client_temp<span class="op">;</span></span>
-<span id="cb7-14"><a href="#cb7-14"></a>    <span class="fu">proxy_temp_path</span>       /tmp/proxy_temp<span class="op">;</span></span>
-<span id="cb7-15"><a href="#cb7-15"></a>    <span class="fu">fastcgi_temp_path</span>     /tmp/fastcgi_temp<span class="op">;</span></span>
-<span id="cb7-16"><a href="#cb7-16"></a>    <span class="fu">uwsgi_temp_path</span>       /tmp/uwsgi_temp<span class="op">;</span></span>
-<span id="cb7-17"><a href="#cb7-17"></a>    <span class="fu">scgi_temp_path</span>        /tmp/scgi_temp<span class="op">;</span></span>
-<span id="cb7-18"><a href="#cb7-18"></a></span>
-<span id="cb7-19"><a href="#cb7-19"></a>    <span class="kw">server</span> <span class="op">{</span></span>
-<span id="cb7-20"><a href="#cb7-20"></a>        <span class="fu">listen</span> <span class="dv">5011</span> <span class="cn">default_server</span><span class="op">;</span></span>
-<span id="cb7-21"><a href="#cb7-21"></a></span>
-<span id="cb7-22"><a href="#cb7-22"></a>        <span class="fu">access_log</span> /app/logs/nginx_access.log<span class="op">;</span></span>
-<span id="cb7-23"><a href="#cb7-23"></a>        <span class="fu">error_log</span> /app/logs/nginx_error.log<span class="op">;</span></span>
-<span id="cb7-24"><a href="#cb7-24"></a></span>
-<span id="cb7-25"><a href="#cb7-25"></a>        <span class="co"># APIへのリクエストをGunicorn（5012番）へ転送する</span></span>
-<span id="cb7-26"><a href="#cb7-26"></a>        <span class="co"># Flaskは/sakaki-map/api/で待ち受けているため、パスを書き換えて渡す</span></span>
-<span id="cb7-27"><a href="#cb7-27"></a>        <span class="kw">location</span> /sakaki-map-xc/api/ <span class="op">{</span></span>
-<span id="cb7-28"><a href="#cb7-28"></a>            <span class="fu">proxy_pass</span> http://<span class="dv">127.0.0.1</span>:<span class="dv">5012</span>/sakaki-map/api/<span class="op">;</span></span>
-<span id="cb7-29"><a href="#cb7-29"></a>            <span class="fu">proxy_set_header</span> Host <span class="va">$host</span><span class="op">;</span></span>
-<span id="cb7-30"><a href="#cb7-30"></a>            <span class="fu">proxy_set_header</span> X-Real-IP <span class="va">$remote_addr</span><span class="op">;</span></span>
-<span id="cb7-31"><a href="#cb7-31"></a>            <span class="fu">proxy_set_header</span> X-Forwarded-For <span class="va">$proxy_add_x_forwarded_for</span><span class="op">;</span></span>
-<span id="cb7-32"><a href="#cb7-32"></a>            <span class="fu">proxy_set_header</span> X-Forwarded-Proto https<span class="op">;</span></span>
-<span id="cb7-33"><a href="#cb7-33"></a>        <span class="op">}</span></span>
-<span id="cb7-34"><a href="#cb7-34"></a></span>
-<span id="cb7-35"><a href="#cb7-35"></a>        <span class="co"># API以外のリクエストには404を返す</span></span>
-<span id="cb7-36"><a href="#cb7-36"></a>        <span class="kw">location</span> / <span class="op">{</span></span>
-<span id="cb7-37"><a href="#cb7-37"></a>            <span class="fu">return</span> <span class="dv">404</span><span class="op">;</span></span>
-<span id="cb7-38"><a href="#cb7-38"></a>        <span class="op">}</span></span>
-<span id="cb7-39"><a href="#cb7-39"></a>    <span class="op">}</span></span>
-<span id="cb7-40"><a href="#cb7-40"></a><span class="op">}</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7" data-filename="server:~/sakaki-map/nginx.conf"><pre class="sourceCode numberSource nginx number-lines code-with-copy"><code class="sourceCode nginx"><span id="cb7-1"><a href="#cb7-1" aria-label="1"></a><span class="fu">worker_processes</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-label="2"></a><span class="fu">pid</span> /tmp/nginx-xc.pid<span class="op">;</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-label="3"></a><span class="fu">error_log</span> /app/logs/nginx_error.log <span class="cn">warn</span><span class="op">;</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-label="4"></a></span>
+<span id="cb7-5"><a href="#cb7-5" aria-label="5"></a><span class="kw">events</span> <span class="op">{</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-label="6"></a>    <span class="fu">worker_connections</span> <span class="dv">1024</span><span class="op">;</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-label="7"></a><span class="op">}</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-label="8"></a></span>
+<span id="cb7-9"><a href="#cb7-9" aria-label="9"></a><span class="kw">http</span> <span class="op">{</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-label="10"></a>    <span class="fu">include</span>       /etc/nginx/mime.types<span class="op">;</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-label="11"></a>    <span class="fu">default_type</span>  application/octet-stream<span class="op">;</span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-label="12"></a></span>
+<span id="cb7-13"><a href="#cb7-13" aria-label="13"></a>    <span class="fu">client_body_temp_path</span> /tmp/xc_client_temp<span class="op">;</span></span>
+<span id="cb7-14"><a href="#cb7-14" aria-label="14"></a>    <span class="fu">proxy_temp_path</span>       /tmp/xc_proxy_temp<span class="op">;</span></span>
+<span id="cb7-15"><a href="#cb7-15" aria-label="15"></a>    <span class="fu">fastcgi_temp_path</span>     /tmp/xc_fastcgi_temp<span class="op">;</span></span>
+<span id="cb7-16"><a href="#cb7-16" aria-label="16"></a>    <span class="fu">uwsgi_temp_path</span>       /tmp/xc_uwsgi_temp<span class="op">;</span></span>
+<span id="cb7-17"><a href="#cb7-17" aria-label="17"></a>    <span class="fu">scgi_temp_path</span>        /tmp/xc_scgi_temp<span class="op">;</span></span>
+<span id="cb7-18"><a href="#cb7-18" aria-label="18"></a></span>
+<span id="cb7-19"><a href="#cb7-19" aria-label="19"></a>    <span class="kw">server</span> <span class="op">{</span></span>
+<span id="cb7-20"><a href="#cb7-20" aria-label="20"></a>        <span class="fu">listen</span> <span class="dv">5011</span> <span class="cn">default_server</span><span class="op">;</span></span>
+<span id="cb7-21"><a href="#cb7-21" aria-label="21"></a></span>
+<span id="cb7-22"><a href="#cb7-22" aria-label="22"></a>        <span class="fu">access_log</span> /app/logs/nginx_access.log<span class="op">;</span></span>
+<span id="cb7-23"><a href="#cb7-23" aria-label="23"></a>        <span class="fu">error_log</span> /app/logs/nginx_error.log<span class="op">;</span></span>
+<span id="cb7-24"><a href="#cb7-24" aria-label="24"></a></span>
+<span id="cb7-25"><a href="#cb7-25" aria-label="25"></a>        <span class="co"># APIへのリクエストをGunicorn（5012番）へ転送する</span></span>
+<span id="cb7-26"><a href="#cb7-26" aria-label="26"></a>        <span class="co"># Flaskは/sakaki-map/api/で待ち受けているため、パスを書き換えて渡す</span></span>
+<span id="cb7-27"><a href="#cb7-27" aria-label="27"></a>        <span class="kw">location</span> /sakaki-map-xc/api/ <span class="op">{</span></span>
+<span id="cb7-28"><a href="#cb7-28" aria-label="28"></a>            <span class="fu">proxy_pass</span> http://<span class="dv">127.0.0.1</span>:<span class="dv">5012</span>/sakaki-map/api/<span class="op">;</span></span>
+<span id="cb7-29"><a href="#cb7-29" aria-label="29"></a>            <span class="fu">proxy_set_header</span> Host <span class="va">$host</span><span class="op">;</span></span>
+<span id="cb7-30"><a href="#cb7-30" aria-label="30"></a>            <span class="fu">proxy_set_header</span> X-Real-IP <span class="va">$remote_addr</span><span class="op">;</span></span>
+<span id="cb7-31"><a href="#cb7-31" aria-label="31"></a>            <span class="fu">proxy_set_header</span> X-Forwarded-For <span class="va">$proxy_add_x_forwarded_for</span><span class="op">;</span></span>
+<span id="cb7-32"><a href="#cb7-32" aria-label="32"></a>            <span class="fu">proxy_set_header</span> X-Forwarded-Proto https<span class="op">;</span></span>
+<span id="cb7-33"><a href="#cb7-33" aria-label="33"></a>        <span class="op">}</span></span>
+<span id="cb7-34"><a href="#cb7-34" aria-label="34"></a></span>
+<span id="cb7-35"><a href="#cb7-35" aria-label="35"></a>        <span class="co"># API以外のリクエストには404を返す</span></span>
+<span id="cb7-36"><a href="#cb7-36" aria-label="36"></a>        <span class="kw">location</span> / <span class="op">{</span></span>
+<span id="cb7-37"><a href="#cb7-37" aria-label="37"></a>            <span class="fu">return</span> <span class="dv">404</span><span class="op">;</span></span>
+<span id="cb7-38"><a href="#cb7-38" aria-label="38"></a>        <span class="op">}</span></span>
+<span id="cb7-39"><a href="#cb7-39" aria-label="39"></a>    <span class="op">}</span></span>
+<span id="cb7-40"><a href="#cb7-40" aria-label="40"></a><span class="op">}</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -603,6 +600,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="callout-body-container callout-body">
 <p><code>location</code>の<code>/sakaki-map-xc/api/</code>に一致したリクエストは、<code>proxy_pass</code>の最後に書いたパスに置き換えて転送される。たとえば<code>/sakaki-map-xc/api/memories</code>へのリクエストは、Flaskには<code>/sakaki-map/api/memories</code>として届く。これにより、Dockerイメージ（Flaskのコード）を本番と同じまま、URLのパスだけを分けられる。</p>
 <p><code>nginx.conf</code>はSIFファイルの中には含まれず、サービスの設定でコンテナ内の<code>/etc/nginx/nginx.conf</code>に結び付けて読み込ませる。そのため、<code>nginx.conf</code>を変更したときは、SIFファイルを作り直さずに再起動するだけ（<code>./start_server.sh -s</code>）で反映される。</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">重要</span>/tmpは本番のコンテナと共有される
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Apptainerのコンテナは、サーバーの<code>/tmp</code>をそのまま使う。本番のnginxも<code>/tmp</code>にファイルを作っているため、同じ名前を指定すると、本番のファイルに書き込めずnginxが起動しない。そこで、<code>pid</code>と<code>client_body_temp_path</code>などの名前に<code>xc</code>を付けて、本番と分けている。</p>
+<p><code>/tmp/nginx.pid</code>は<strong>動いている本番のnginxのファイル</strong>なので、削除しないこと。</p>
 </div>
 </div>
 </section>
@@ -628,27 +639,27 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-with-filename-file">
 <pre><strong>server:~/.config/systemd/user/sakaki-map.service</strong></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10" data-filename="server:~/.config/systemd/user/sakaki-map.service"><pre class="sourceCode numberSource ini number-lines code-with-copy"><code class="sourceCode ini"><span id="cb10-1"><a href="#cb10-1"></a><span class="kw">[Unit]</span></span>
-<span id="cb10-2"><a href="#cb10-2"></a><span class="dt">Description</span><span class="ot">=</span><span class="st">sakaki-map Apptainer Service (User Mode)</span></span>
-<span id="cb10-3"><a href="#cb10-3"></a><span class="dt">After</span><span class="ot">=</span><span class="st">network.target</span></span>
-<span id="cb10-4"><a href="#cb10-4"></a></span>
-<span id="cb10-5"><a href="#cb10-5"></a><span class="kw">[Service]</span></span>
-<span id="cb10-6"><a href="#cb10-6"></a><span class="dt">WorkingDirectory</span><span class="ot">=</span><span class="st">%h/sakaki-map</span></span>
-<span id="cb10-7"><a href="#cb10-7"></a><span class="dt">ExecStartPre</span><span class="ot">=</span><span class="st">-/usr/bin/apptainer instance stop sakaki-map</span></span>
-<span id="cb10-8"><a href="#cb10-8"></a></span>
-<span id="cb10-9"><a href="#cb10-9"></a><span class="co"># メインコマンド</span></span>
-<span id="cb10-10"><a href="#cb10-10"></a><span class="dt">ExecStart</span><span class="ot">=</span><span class="st">/usr/bin/apptainer exec \</span></span>
-<span id="cb10-11"><a href="#cb10-11"></a><span class="dt">  --bind %h/sakaki-map/nginx.conf:/etc/nginx/nginx.conf:ro \</span></span>
-<span id="cb10-12"><a href="#cb10-12"></a><span class="dt">  --bind %h/sakaki-map/instance:/app/instance \</span></span>
-<span id="cb10-13"><a href="#cb10-13"></a><span class="dt">  --bind %h/sakaki-map/logs:/app/logs \</span></span>
-<span id="cb10-14"><a href="#cb10-14"></a><span class="dt">  %h/sakaki-map/server.sif \</span></span>
-<span id="cb10-15"><a href="#cb10-15"></a><span class="dt">  /bin/bash -c "mkdir -p /tmp/client_temp &amp;&amp; cd /app &amp;&amp; gunicorn --bind 127.0.0.1:5012 --workers 1 'app:app' &amp; sleep 5 &amp;&amp; exec nginx -g 'daemon off;'"</span></span>
-<span id="cb10-16"><a href="#cb10-16"></a></span>
-<span id="cb10-17"><a href="#cb10-17"></a><span class="dt">Restart</span><span class="ot">=</span><span class="st">always</span></span>
-<span id="cb10-18"><a href="#cb10-18"></a><span class="dt">RestartSec</span><span class="ot">=</span><span class="dv">5</span></span>
-<span id="cb10-19"><a href="#cb10-19"></a></span>
-<span id="cb10-20"><a href="#cb10-20"></a><span class="kw">[Install]</span></span>
-<span id="cb10-21"><a href="#cb10-21"></a><span class="dt">WantedBy</span><span class="ot">=</span><span class="st">default.target</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10" data-filename="server:~/.config/systemd/user/sakaki-map.service"><pre class="sourceCode numberSource ini number-lines code-with-copy"><code class="sourceCode ini"><span id="cb10-1"><a href="#cb10-1" aria-label="1"></a><span class="kw">[Unit]</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-label="2"></a><span class="dt">Description</span><span class="ot">=</span><span class="st">sakaki-map Apptainer Service (User Mode)</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-label="3"></a><span class="dt">After</span><span class="ot">=</span><span class="st">network.target</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-label="4"></a></span>
+<span id="cb10-5"><a href="#cb10-5" aria-label="5"></a><span class="kw">[Service]</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-label="6"></a><span class="dt">WorkingDirectory</span><span class="ot">=</span><span class="st">%h/sakaki-map</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-label="7"></a><span class="dt">ExecStartPre</span><span class="ot">=</span><span class="st">-/usr/bin/apptainer instance stop sakaki-map</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-label="8"></a></span>
+<span id="cb10-9"><a href="#cb10-9" aria-label="9"></a><span class="co"># メインコマンド</span></span>
+<span id="cb10-10"><a href="#cb10-10" aria-label="10"></a><span class="dt">ExecStart</span><span class="ot">=</span><span class="st">/usr/bin/apptainer exec \</span></span>
+<span id="cb10-11"><a href="#cb10-11" aria-label="11"></a><span class="dt">  --bind %h/sakaki-map/nginx.conf:/etc/nginx/nginx.conf:ro \</span></span>
+<span id="cb10-12"><a href="#cb10-12" aria-label="12"></a><span class="dt">  --bind %h/sakaki-map/instance:/app/instance \</span></span>
+<span id="cb10-13"><a href="#cb10-13" aria-label="13"></a><span class="dt">  --bind %h/sakaki-map/logs:/app/logs \</span></span>
+<span id="cb10-14"><a href="#cb10-14" aria-label="14"></a><span class="dt">  %h/sakaki-map/server.sif \</span></span>
+<span id="cb10-15"><a href="#cb10-15" aria-label="15"></a><span class="dt">  /bin/bash -c "mkdir -p /tmp/xc_client_temp &amp;&amp; cd /app &amp;&amp; gunicorn --bind 127.0.0.1:5012 --workers 1 'app:app' &amp; sleep 5 &amp;&amp; exec nginx -g 'daemon off;'"</span></span>
+<span id="cb10-16"><a href="#cb10-16" aria-label="16"></a></span>
+<span id="cb10-17"><a href="#cb10-17" aria-label="17"></a><span class="dt">Restart</span><span class="ot">=</span><span class="st">always</span></span>
+<span id="cb10-18"><a href="#cb10-18" aria-label="18"></a><span class="dt">RestartSec</span><span class="ot">=</span><span class="dv">5</span></span>
+<span id="cb10-19"><a href="#cb10-19" aria-label="19"></a></span>
+<span id="cb10-20"><a href="#cb10-20" aria-label="20"></a><span class="kw">[Install]</span></span>
+<span id="cb10-21"><a href="#cb10-21" aria-label="21"></a><span class="dt">WantedBy</span><span class="ot">=</span><span class="st">default.target</span></span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>サービスを有効にして、サーバーの起動時に自動で立ち上がるようにする。</p>
 <div class="code-with-filename">
@@ -658,7 +669,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11" data-filename="bash"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="ex">systemctl</span> <span class="at">--user</span> daemon-reload</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="ex">systemctl</span> <span class="at">--user</span> enable sakaki-map.service</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div class="callout callout-style-default callout-important callout-titled" title="ログアウト後もサービスを動かし続ける">
+<div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -678,7 +689,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><code>loginctl show-user $USER --property=Linger</code>で<code>Linger=yes</code>と表示されれば有効になっている。</p>
 </div>
 </div>
-<div class="callout callout-style-default callout-tip callout-titled" title="Gunicornのワーカー数">
+<div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -718,8 +729,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15" data-filename="bash"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="ex">systemctl</span> <span class="at">--user</span> status sakaki-map.service</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><code>Active: active (running)</code>と表示されていれば、コンテナが起動している。</p>
-<div class="callout callout-style-default callout-tip callout-titled" title="うまく起動しない場合">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -728,7 +739,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>サービスのログは、以下のコマンドで確認できる（<kbd title="Ctrl" aria-hidden="true">Ctrl</kbd><span class="visually-hidden">Ctrl</span> + <kbd title="C" aria-hidden="true">C</kbd><span class="visually-hidden">C</span> で終了）。</p>
 <div class="code-with-filename">
@@ -746,10 +757,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <p>よくある原因は以下の通りである。</p>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
 <thead>
 <tr class="header">
 <th>表示</th>
@@ -762,10 +769,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td>5011番・5012番ポートを、他のアプリやサービスが使用している</td>
 </tr>
 <tr class="even">
+<td><code>open() "/tmp/nginx.pid" failed (13: Permission denied)</code></td>
+<td><code>nginx.conf</code>の<code>pid</code>が、本番と同じ<code>/tmp/nginx.pid</code>になっている。<a href="#nginxの設定">nginxの設定</a>の通り、<code>/tmp/nginx-xc.pid</code>に直す（<code>/tmp/nginx.pid</code>は削除しない）</td>
+</tr>
+<tr class="odd">
 <td><code>mount source ... doesn't exist</code></td>
 <td>結び付ける先のファイル・フォルダ（<code>nginx.conf</code>、<code>instance</code>、<code>logs</code>）がない</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>server.sif が見つかりません</code></td>
 <td><code>-s</code>オプションを付けて実行したが、SIFファイルがまだ作られていない</td>
 </tr>
@@ -813,8 +824,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22" data-code-copy="false"><pre class="sourceCode txt code-with-copy"><code class="sourceCode default"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>HTTP/1.1 404 Not Found</span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>...</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="callout callout-style-default callout-tip callout-titled" title="確認がうまくいかない場合">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -823,7 +834,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <table class="caption-top table">
 <thead>
@@ -867,8 +878,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>[]</span></code></pre></div><button title="コピー" class="code-copy-button"><i class="bi"></i></button></div>
 <p><a href="#サーバー内からの確認">サーバー内からの確認</a>と同じく<code>200 OK</code>とJSONが返れば、Apacheからクロスチェック用のnginx（5011番）までつながっている。データベースを新しく作成した場合は<code>[]</code>（空の配列）が返るため、本番のシステム（<code>/sakaki-map/</code>）ではなく、今回デプロイしたシステムに届いていることも確かめられる。</p>
-<div class="callout callout-style-default callout-tip callout-titled" title="確認がうまくいかない場合">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -877,7 +888,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-10" class="callout-10-contents callout-collapse collapse">
+<div id="callout-11" class="callout-11-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>レスポンスの<code>Server:</code>の行を見ると、どこで止まっているかがわかる。</p>
 <table class="caption-top table">
@@ -993,7 +1004,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1002,8 +1014,69 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1017,6 +1090,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1179,44 +1253,54 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1315,7 +1399,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"スクロール可能なコード","output":"スクロール可能な出力"};
+  </script>
+<nav class="page-navigation" aria-label="ページ">
   <div class="nav-page nav-page-previous">
       <a href="./server-apptainer.html" class="pagination-link" aria-label="Apptainerのセットアップ">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Apptainerのセットアップ</span></span>
